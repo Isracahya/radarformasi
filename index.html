@@ -67,6 +67,7 @@ button.card:hover{transform:translateY(-2px);border-color:var(--teal2)}
 .meter i{flex:1;height:6px;border-radius:9px;background:var(--line2);position:relative;overflow:hidden}.meter i span{position:absolute;inset:0 auto 0 0;border-radius:9px}
 .peluang{display:flex;justify-content:space-between;align-items:center;background:var(--coralbg);color:var(--coral);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700}.peluang b{font-size:20px}
 .empty{grid-column:1/-1;text-align:center;padding:36px 16px;color:var(--mute)}
+#strip{scroll-margin-top:12px}
 .sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(6,18,20,.55)}
 .sheet.open{display:flex}
 .panel{background:var(--card);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px max(4vw,18px) 28px;animation:up .22s ease-out}
@@ -643,7 +644,7 @@ document.addEventListener("click", async (e) => {
   else if (t.matches("[data-go]")) { closeSheets(); go(t.dataset.go); }
   else if (t.matches("[data-id]")) openDetail(t.dataset.id);
   else if (t.matches("[data-ev]")) { S.event = t.dataset.ev; store.set("event", S.event); $("#fJab").value = ""; renderEvTabs(); await refreshJabatan(); reloadFormasi(); }
-  else if (t.matches("[data-ins]")) { S.event = CONFIG.EVENT_DEFAULT; renderEvTabs(); $("#fIns").value = t.dataset.ins; $("#fJab").value = ""; await refreshJabatan(); go("formasi"); reloadFormasi(); }
+  else if (t.matches("[data-ins]")) { S.event = CONFIG.EVENT_DEFAULT; renderEvTabs(); $("#fIns").value = t.dataset.ins; $("#fJab").value = ""; await refreshJabatan(); go("formasi"); await reloadFormasi(); keHasil(); }
   else if (t.matches("[data-profil]")) profilView();
   else if (t.matches("[data-scope]")) { S.papanScope = t.dataset.scope; renderRanking(); }
   else if (t.matches("[data-pilih]")) { const f = S.list.find((x) => x.id === t.dataset.pilih) || (SN && SN.rows.find((x) => x.id === t.dataset.pilih)) || (await DATA.detail(t.dataset.pilih)); try { await DATA.pilih(f); t.setAttribute("aria-pressed", "true"); t.textContent = "Formasi pilihanku"; toast("Formasi pilihan disimpan"); renderFormasi(); } catch (x) { toast(x.message); } }
@@ -655,7 +656,11 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("change", (e) => { if (e.target.id === "sFile") { const f = e.target.files[0], l = $("#dropLbl"); if (f) { l.classList.add("has"); l.firstChild.textContent = "Terpilih: " + f.name + " "; } } });
 document.addEventListener("submit", async (e) => {
   e.preventDefault(); const id = e.target.id;
-  if (id === "searchForm") { const first = $("#suggList li[data-j]"); if (first) pickJurusan(first.dataset.j); else if (!$("#q").value.trim()) pickJurusan(""); }
+  if (id === "searchForm") { const q = $("#q").value.trim(); clearTimeout(sTimer);
+    if (!q) { pickJurusan(""); return; }
+    // pakai jurusan yang persis sama kalau ada, kalau tidak ambil saran teratas
+    const res = await DATA.jurusan(q).catch(() => []); const pas = res.find((x) => key(x.jurusan) === key(q)) || res[0];
+    if (pas) pickJurusan(pas.jurusan); else { $("#suggList").innerHTML = `<li aria-disabled="true">Jurusan tidak ditemukan di seleksi ini</li>`; $("#suggList").hidden = false; } }
   if (id === "orderForm") { const email = $("#oEmail").value.trim(), wa = $("#oWa").value.trim(), err = $("#orderErr");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Masukkan email yang valid."; return; } if (wa.replace(/\D/g, "").length < 10) { err.textContent = "Masukkan nomor WhatsApp yang valid."; return; } err.textContent = "";
     const ob = e.target.querySelector("button[type=submit]"); if (ob?.disabled) return; const obTxt = ob?.textContent; if (ob) { ob.disabled = true; ob.textContent = "Memproses…"; }
@@ -678,7 +683,9 @@ let lokT = null; $("#fLok").addEventListener("input", () => { clearTimeout(lokT)
 
 /* autocomplete jurusan (kualifikasi pendidikan persis seperti di SSCASN) */
 let sTimer = null, sIdx = -1;
-function pickJurusan(j) { S.jurusan = j; S.prof.jurusan = j; store.set("jurusan", j); $("#q").value = j; $("#suggList").hidden = true; reloadFormasi(); }
+// scroll ke hasil formasi (dipakai setelah Cari dan "Lihat formasi")
+function keHasil() { $("#q")?.blur(); requestAnimationFrame(() => { const el = $("#strip"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }); }
+async function pickJurusan(j) { S.jurusan = j; S.prof.jurusan = j; store.set("jurusan", j); $("#q").value = j; $("#suggList").hidden = true; await reloadFormasi(); keHasil(); }
 $("#q").addEventListener("input", () => { clearTimeout(sTimer); const q = $("#q").value.trim(); if (q.length < 2) { $("#suggList").hidden = true; return; }
   sTimer = setTimeout(async () => { const res = await DATA.jurusan(q).catch(() => []); sIdx = -1; $("#suggList").innerHTML = res.length ? res.map((p) => `<li role="option" data-j="${esc(p.jurusan)}">${esc(p.jurusan)} <span class="note">· ${num(p.n)} formasi</span></li>`).join("") : `<li aria-disabled="true">Jurusan tidak ditemukan di seleksi ini</li>`; $("#suggList").hidden = false; }, 200); });
 $("#q").addEventListener("keydown", (e) => { const items = [...document.querySelectorAll("#suggList li[data-j]")]; if (!items.length || $("#suggList").hidden) return;
