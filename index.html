@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RadarFormasi CPNS 2026</title>
+<title>RadarFormasi: Cari Formasi CPNS 2026 Sesuai Jurusan</title>
+<meta name="description" content="Cari formasi CPNS 2026 sesuai jurusan dari data SSCASN. Cek syarat tiap instansi, kelayakan, rincian gaji, dan perkiraan peluang lolos sebelum daftar. Bukan situs resmi BKN.">
+<link rel="canonical" href="https://isracahya.github.io/radarformasi/">
+<meta name="theme-color" content="#0d5c63">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="RadarFormasi">
+<meta property="og:url" content="https://isracahya.github.io/radarformasi/">
+<meta property="og:title" content="Cari formasi CPNS 2026 sesuai jurusanmu">
+<meta property="og:description" content="Syarat instansi, cek kelayakan, rincian gaji, dan perkiraan peluang lolos dalam satu tempat. Data dari SSCASN.">
+<meta property="og:image" content="https://isracahya.github.io/radarformasi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RadarFormasi: cari formasi CPNS 2026 sesuai jurusanmu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cari formasi CPNS 2026 sesuai jurusanmu">
+<meta name="twitter:description" content="Syarat instansi, cek kelayakan, rincian gaji, dan perkiraan peluang lolos dalam satu tempat. Data dari SSCASN.">
+<meta name="twitter:image" content="https://isracahya.github.io/radarformasi/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RadarFormasi","url":"https://isracahya.github.io/radarformasi/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"id","description":"Cari formasi CPNS 2026 sesuai jurusan dari data SSCASN, cek syarat instansi, kelayakan, rincian gaji, dan perkiraan peluang lolos.","offers":{"@type":"Offer","price":"29000","priceCurrency":"IDR"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -140,15 +158,80 @@ ol.req{margin:0;padding-left:22px}ol.req li{margin:0 0 12px;font-size:14px;line-
 .tl time{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
 .src{font-size:12px;color:var(--mute);margin-top:6px}
 .more{display:block;margin:0 auto 30px}
+/* gerbang masuk: papan formasi asli di kiri, form di kanan */
+body.terkunci>header,body.terkunci>main,body.terkunci>footer{display:none}
+.gate{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,470px);background:var(--teal);color:#fff}
+.gate-papan{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:26px;justify-content:center}
+.gate-papan .logo{margin:0;font-size:20px}
+.gate-papan h1{font-size:clamp(30px,4.2vw,54px);line-height:1.03;letter-spacing:-.032em;margin:0;max-width:15ch;text-wrap:balance;font-weight:800}
+.gate-papan .lead{margin:-10px 0 0;color:#cfe7e8;max-width:46ch;font-size:16px}
+.papan{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.24);max-width:640px}
+.papan li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.24)}
+.papan b{font-size:17px;font-weight:700;line-height:1.3}
+.papan span{color:#bfe0e2;font-size:14px;grid-column:1}
+.papan .n{color:#fff;grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.papan .n small{display:block;font-size:12px;font-weight:500;color:#bfe0e2;letter-spacing:0;margin-top:3px}
+.papan-src{font-size:13px;color:#a9d3d5;margin:-12px 0 0}
+.gate-form{background:var(--card);color:var(--ink);padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.gate-form h2{font-size:26px;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
+.gate-form .note{margin:0 0 20px}
+.g-google{min-height:44px;display:flex;justify-content:center}
+.atau{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:18px 0 14px}
+.atau::before,.atau::after{content:"";flex:1;height:1px;background:var(--line2)}
+.seg{display:flex;gap:22px;border-bottom:1.5px solid var(--line2);margin-bottom:16px}
+.seg button{background:none;border:0;border-radius:0;padding:8px 0 10px;font-weight:700;color:var(--mute);border-bottom:2.5px solid transparent;margin-bottom:-1.5px}
+.seg button[aria-selected=true]{color:var(--ink);border-color:var(--coral)}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.g-alt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:12px;color:var(--mute)}
+.gate-form .err{margin:6px 0 0}
+.gate-form .ok{color:var(--ok);font-size:14px;margin:0 0 10px}
+@media (max-width:860px){.gate{grid-template-columns:1fr;align-content:start}.gate-papan{padding:20px 18px 26px;gap:14px}.gate-papan h1{font-size:28px}.gate-papan .lead{font-size:15px;margin-top:-6px}.papan li:nth-child(n+4){display:none}.papan b{font-size:15px}.papan .n{font-size:21px}.gate-form{border-radius:22px 22px 0 0;justify-content:flex-start;padding:26px 20px 40px}}
+@media (prefers-reduced-motion:no-preference){.gate-form{animation:naik .35s ease-out both}@keyframes naik{from{transform:translateY(14px);opacity:0}}}
+.akunbtn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" hidden>
+  <section class="gate-papan" aria-labelledby="gHead">
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#fff" stroke-width="2.4" opacity=".5"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 14 L24 6" stroke="#ff8a63" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="14" r="2.4" fill="#ff8a63"/></svg>RadarFormasi</div>
+    <h1 id="gHead">Formasi CPNS 2026 yang sudah tayang di SSCASN</h1>
+    <p class="lead" id="gLead">Cari formasi sesuai jurusanmu, cek syaratnya, dan lihat peluangmu sebelum daftar.</p>
+    <ol class="papan" id="gPapan" aria-label="Jabatan dengan kebutuhan terbanyak"></ol>
+    <p class="papan-src" id="gSrc"></p>
+  </section>
+  <section class="gate-form" aria-labelledby="gTitle">
+    <h2 id="gTitle">Masuk untuk mulai mencari</h2>
+    <p class="note">Satu akun bisa dipakai di HP dan laptop mana saja. Kami tidak pernah meminta NIK atau akun SSCASN kamu.</p>
+    <div id="gGoogleWrap"><div class="g-google" id="gGoogle"></div><p class="atau">atau pakai email</p></div>
+    <div class="seg" role="tablist" aria-label="Cara masuk">
+      <button type="button" role="tab" data-gmode="sandi" aria-selected="true">Kata sandi</button>
+      <button type="button" role="tab" data-gmode="kode" aria-selected="false">Kode ke email</button>
+    </div>
+    <form id="gSandi" novalidate>
+      <label class="field" id="gNamaWrap" hidden>Nama panggilan<input id="gNama" autocomplete="nickname" maxlength="60"></label>
+      <label class="field">Email<input id="gEmail" type="email" inputmode="email" autocomplete="email" placeholder="nama@gmail.com"></label>
+      <label class="field">Kata sandi<input id="gPass" type="password" autocomplete="current-password" minlength="8"></label>
+      <button class="btn block" type="submit" id="gSandiBtn">Masuk</button>
+      <div class="g-alt"><span id="gDaftarTxt">Belum punya akun? <button type="button" class="linkbtn" id="gKeDaftar">Daftar</button></span><button type="button" class="linkbtn" id="gLupa">Lupa kata sandi</button></div>
+    </form>
+    <form id="gKode" novalidate hidden>
+      <p class="ok" id="gKodeInfo" hidden></p>
+      <label class="field">Email<input id="gKEmail" type="email" inputmode="email" autocomplete="email" placeholder="nama@gmail.com"></label>
+      <label class="field" id="gKodeWrap" hidden>Kode 6 angka dari email<input id="gKodeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+      <label class="field" id="gBaruWrap" hidden>Kata sandi baru<input id="gBaru" type="password" autocomplete="new-password" minlength="8"></label>
+      <button class="btn block" type="submit" id="gKodeBtn">Kirim kode</button>
+      <div class="g-alt"><button type="button" class="linkbtn" id="gKodeUlang" hidden>Kirim ulang kode</button></div>
+    </form>
+    <p class="err" id="gErr" role="alert"></p>
+  </section>
+</div>
 <header class="top">
   <div class="wrap">
     <div class="bar">
       <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#fff" stroke-width="2.4" opacity=".5"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 14 L24 6" stroke="#ff8a63" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="14" r="2.4" fill="#ff8a63"/></svg>RadarFormasi</div>
       <span class="chip hide" id="syncInfo">Memuat…</span>
       <span class="chip" id="planChip">Gratis</span>
+      <button class="akunbtn" id="akunBtn" hidden></button>
       <button class="btn light" id="btnPremium">Buka Premium</button>
     </div>
     <div class="navwrap"><nav class="nav" role="tablist" aria-label="Menu">
@@ -202,7 +285,6 @@ ol.req{margin:0;padding-left:22px}ol.req li{margin:0 0 12px;font-size:14px;line-
 <footer>
   <div class="wrap">
     <p><b>RadarFormasi bukan situs resmi BKN atau KemenPANRB.</b> Data formasi, persyaratan administrasi, dan jadwal diambil dari portal publik SSCASN dan diperbarui berkala. Syarat tambahan dibaca dari pengumuman resmi tiap instansi, dengan tautan ke dokumen sumbernya. Keputusan akhir tetap mengikuti pengumuman resmi instansi. Pendaftaran dilakukan di <a href="https://daftar-sscasn.bkn.go.id/" target="_blank" rel="noopener">daftar-sscasn.bkn.go.id</a>. Angka peluang adalah estimasi statistik, bukan jaminan. Kami tidak pernah meminta NIK atau password SSCASN kamu.</p>
-    <p><button class="save" id="btnRestore">Pulihkan akses premium</button></p>
   </div>
 </footer>
 
@@ -213,8 +295,11 @@ ol.req{margin:0;padding-left:22px}ol.req li{margin:0 0 12px;font-size:14px;line-
 {
 /* ================= KONFIGURASI =================
    Data formasi selalu dari sscasn.json, yang diperbarui GitHub Actions tiap 30 menit dari SSCASN.
-   GAS_URL = URL Web App Apps Script (diakhiri /exec). Kosong = mode demo: pembayaran, nilai, dan ranking disimulasikan. */
-const CONFIG = { GAS_URL: "https://script.google.com/macros/s/AKfycby1m21lQmuq_OS_YucdhYHa29xh6PyW4aE8uO5epyDx7DJMtcQ5qg6w6SDTYw6DZZ5g/exec", DATA_URL: "sscasn.json", STATUS_URL: "status.json", HARGA: 29000, ACUAN_USIA: "2026-12-21", EVENT_DEFAULT: "Seleksi CASN Nasional 2026" };
+   GAS_URL = URL Web App Apps Script (diakhiri /exec). Kosong = mode demo: pembayaran, nilai, dan ranking disimulasikan.
+   GOOGLE_CLIENT_ID = OAuth Client ID dari Google Cloud (untuk tombol Masuk dengan Google). Kosong = tombol Google disembunyikan.
+   WAJIB_LOGIN = pengunjung harus masuk dulu sebelum melihat aplikasi.
+   QRIS_IMG = gambar QRIS GoPay Merchant (upload qris.png ke repo). Kosongkan "" kalau hanya pakai transfer bank. */
+const CONFIG = { GAS_URL: "https://script.google.com/macros/s/AKfycby1m21lQmuq_OS_YucdhYHa29xh6PyW4aE8uO5epyDx7DJMtcQ5qg6w6SDTYw6DZZ5g/exec", GOOGLE_CLIENT_ID: "", WAJIB_LOGIN: true, DATA_URL: "sscasn.json", STATUS_URL: "status.json", QRIS_IMG: "", HARGA: 29000, ACUAN_USIA: "2026-12-21", EVENT_DEFAULT: "Seleksi CASN Nasional 2026" };
 const SNAP = !CONFIG.GAS_URL; // true = mode demo (tanpa backend)
 
 /* ================= util ================= */
@@ -224,6 +309,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const safeHtml = (s) => esc(s).replace(/&lt;(\/?)(b|strong|i|em|u)&gt;/gi, "<$1$2>").replace(/&lt;br\s*\/?&gt;/gi, "<br>").replace(/\r?\n/g, "<br>");
 const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
 const jt = (n) => (n / 1e6).toFixed(1).replace(".", ",") + " jt";
+const $$ = (q) => [...document.querySelectorAll(q)];
 const num = (n) => (n == null ? "–" : Math.round(n).toLocaleString("id-ID"));
 const key = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const ago = (t) => { if (!t) return "–"; const m = Math.round((Date.now() / 1000 - t) / 60); return m < 1 ? "baru saja" : m < 60 ? m + " menit lalu" : m < 1440 ? Math.round(m / 60) + " jam lalu" : Math.round(m / 1440) + " hari lalu"; };
@@ -301,15 +387,24 @@ function cekKelayakan(f, prof, extra) {
 }
 
 /* ================= state ================= */
-const S = { view: "formasi", event: CONFIG.EVENT_DEFAULT, jurusan: store.get("jurusan", ""), token: store.get("token", ""), premium: false, nickname: store.get("nick", ""),
+const S = { view: "formasi", event: CONFIG.EVENT_DEFAULT, jurusan: store.get("jurusan", ""), token: store.get("token", ""), sesi: store.get("sesi", ""), akun: store.get("akun", null), premium: false, nickname: store.get("nick", ""),
   order: store.get("order", null), prof: store.get("prof", {}), skor: store.get("skorDemo", null), pilihan: store.get("pilihan", null), papanScope: "nasional", list: [], total: 0, kuota: 0, shown: 60, meta: null };
 let SN = null; // snapshot
 // Apps Script: GET untuk baca, POST (text/plain, tanpa preflight CORS) untuk tulis
-const gas = async (action, params = {}, body = null) => {
-  let r;
-  if (body) r = await fetch(CONFIG.GAS_URL, { method: "POST", body: JSON.stringify({ action, token: S.token || undefined, ...body }) });
-  else { const u = new URL(CONFIG.GAS_URL); u.searchParams.set("action", action); if (S.token) u.searchParams.set("token", S.token); Object.entries(params).forEach(([k, v]) => { if (v != null && v !== "") u.searchParams.set(k, v); }); r = await fetch(u); }
-  const d = await r.json().catch(() => ({ error: "Server sedang sibuk, coba lagi sebentar." }));
+const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
+// Apps Script: GET untuk baca, POST (text/plain, tanpa preflight CORS) untuk tulis. Kalau server sibuk, coba lagi otomatis.
+const gas = async (action, params = {}, body = null, coba = 0) => {
+  let d;
+  try {
+    let r;
+    if (body) r = await fetch(CONFIG.GAS_URL, { method: "POST", body: JSON.stringify({ action, sesi: S.sesi || undefined, token: S.token || undefined, ...body }) });
+    else { const u = new URL(CONFIG.GAS_URL); u.searchParams.set("action", action); if (S.sesi) u.searchParams.set("sesi", S.sesi); else if (S.token) u.searchParams.set("token", S.token); Object.entries(params).forEach(([k, v]) => { if (v != null && v !== "") u.searchParams.set(k, v); }); r = await fetch(u); }
+    d = await r.json();
+  } catch (e) {
+    if (coba < 2) { await tunggu(1500 * (coba + 1) + Math.random() * 800); return gas(action, params, body, coba + 1); }
+    throw new Error("Server sedang ramai. Coba lagi sebentar.");
+  }
+  if (d.code === 401 && S.sesi && !["masuk", "daftar", "masuk_kode", "atur_sandi", "google"].includes(action)) { keluar(true); }
   if (d.error) { const e = new Error(d.error); e.data = d; throw e; } return d;
 };
 const fileB64 = (file) => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.onerror = no; fr.readAsDataURL(file); });
@@ -422,10 +517,10 @@ function statDemo() { const b = {}; DEMO.scores.forEach((s) => { const k = Math.
 /* ================= plan ================= */
 async function checkPlan() {
   if (SNAP) { S.premium = S.token === "demo-premium"; return; }
-  if (!S.token) { S.premium = false; return; }
-  try { const me = await gas("me"); S.premium = me.plan === "premium"; if (me.nickname) { S.nickname = me.nickname; store.set("nick", me.nickname); } } catch (e) { S.premium = false; }
+  if (!S.sesi) { S.premium = false; return; }
+  try { const me = await gas("akun"); S.premium = me.plan === "premium"; S.akun = { ...(S.akun || {}), ...me.akun }; store.set("akun", S.akun); if (me.nickname) { S.nickname = me.nickname; store.set("nick", me.nickname); } } catch (e) { S.premium = false; }
 }
-function renderPlan() { $("#planChip").textContent = S.premium ? "Premium aktif" : "Gratis"; $("#planChip").className = "chip" + (S.premium ? " pro" : ""); $("#btnPremium").hidden = S.premium; }
+function renderPlan() { const ab = $("#akunBtn"); ab.hidden = !S.akun; if (S.akun) { ab.textContent = S.akun.nama || S.akun.email; ab.title = S.akun.email; } $("#planChip").textContent = S.premium ? "Premium aktif" : "Gratis"; $("#planChip").className = "chip" + (S.premium ? " pro" : ""); $("#btnPremium").hidden = S.premium; }
 const lockNum = (v, fake) => (S.premium ? `<b>${v}</b>` : `<b class="lock" aria-label="Premium">${fake}</b>`);
 const skorSaya = () => (S.skor ? { twk: S.skor.twk, tiu: S.skor.tiu, tkp: S.skor.tkp } : null);
 
@@ -588,11 +683,17 @@ function payView() {
   if (o && o.status === "pending") {
     const bank = o.bank || {}, waTxt = encodeURIComponent(`Halo, saya sudah transfer ${rp(o.amount)} untuk Premium RadarFormasi. Order ${o.order_id}`);
     panel.innerHTML = `<div class="phead"><h2 id="pTitle">Transfer untuk aktifkan Premium</h2><button class="x" data-close aria-label="Tutup">×</button></div>
+      <p style="font-size:14px">Kode order: <b>${esc(o.order_id)}</b>. Simpan kode ini untuk memulihkan akses kalau ganti HP.</p>
+      ${CONFIG.QRIS_IMG ? `<div class="pay" style="text-align:center"><div style="font-size:14px;color:var(--mute)">Bayar pakai QRIS (GoPay, DANA, OVO, ShopeePay, m-banking apa pun)</div>
+        <img src="${esc(CONFIG.QRIS_IMG)}" alt="Kode QRIS RadarFormasi" style="width:min(260px,70vw);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;margin:10px auto;display:block" onerror="const p=this.closest('.pay'),d=p.nextElementSibling;if(d&&d.tagName==='DETAILS')d.open=true;p.remove()">
+        <div style="font-size:14px">Ketik nominal <b>persis</b> ini saat bayar:</div><div class="row" style="justify-content:center"><span class="amt">${rp(o.amount)}</span><button class="copy" data-copy="${o.amount}">Salin</button></div>
+        <p class="note" style="margin:8px 0 0">Bayar dari HP yang sama? <a href="${esc(CONFIG.QRIS_IMG)}" download="QRIS-RadarFormasi.png">Simpan gambar QRIS</a>, lalu pilih gambarnya dari galeri di menu scan aplikasi pembayaranmu. Premium aktif otomatis sekitar 1 menit setelah bayar.</p></div>
+      <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Atau transfer bank</summary>` : ""}
       <div class="pay"><div style="font-size:14px;color:var(--mute)">Transfer persis nominal ini (3 digit terakhir = kode unik kamu)</div><div class="row" style="justify-content:space-between"><span class="amt">${rp(o.amount)}</span><button class="copy" data-copy="${o.amount}">Salin</button></div>
         <div style="margin-top:10px;font-size:15px">${esc(bank.name || "Bank")} · <b>${esc(bank.account || "nomor rekening")}</b> <button class="copy" data-copy="${esc(bank.account || "")}">Salin</button><br>a.n. ${esc(bank.holder || "pemilik rekening")}</div></div>
-      <p style="font-size:14px">Kode order: <b>${esc(o.order_id)}</b>. Simpan kode ini untuk memulihkan akses kalau ganti HP.</p><p style="font-size:14px;color:var(--mute)">Setelah transfer, upload screenshot bukti transfernya supaya lebih cepat dicek. Premium aktif otomatis begitu pembayaran masuk ke rekening (biasanya kurang dari 1 jam di jam aktif).</p>
+      <p style="font-size:14px;color:var(--mute)">Setelah transfer, upload screenshot bukti transfernya supaya lebih cepat dicek. Premium aktif otomatis begitu pembayaran masuk ke rekening (biasanya kurang dari 1 jam di jam aktif).</p>
       <label class="drop" id="trfLbl">Pilih screenshot bukti transfer (PNG/JPG, maks 4 MB)<input id="trfFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
-      <p class="err" id="trfMsg" role="status"></p>
+      <p class="err" id="trfMsg" role="status"></p>${CONFIG.QRIS_IMG ? "</details>" : ""}
       <div class="row"><button class="btn" id="btnPaid">Kirim bukti / Saya sudah transfer</button>${o.admin_wa ? `<a class="btn sec" href="https://wa.me/${esc(o.admin_wa)}?text=${waTxt}" target="_blank" rel="noopener">Konfirmasi via WA</a>` : ""}${SNAP ? `<button class="save" id="btnSim">Simulasikan disetujui (demo)</button>` : ""}</div>
       <p class="err" id="payMsg"></p><p><button class="save" id="btnCancel">Batalkan dan buat order baru</button></p>`;
     return;
@@ -600,12 +701,12 @@ function payView() {
   panel.innerHTML = `<div class="phead"><h2 id="pTitle">Premium RadarFormasi</h2><button class="x" data-close aria-label="Tutup">×</button></div>
     <div class="price">${rp(CONFIG.HARGA)} <small>sekali bayar, aktif sampai pengumuman hasil SKD</small></div>
     <ul class="ben"><li>Persyaratan administrasi lengkap per formasi, persis seperti di SSCASN</li><li>Syarat tambahan dari pengumuman resmi instansi (IPK, akreditasi, fisik, sertifikat) dengan tautan sumber</li><li>Cek kelayakan otomatis: jurusan, usia, IPK, akreditasi, tinggi badan</li><li>Jadwal seleksi resmi per instansi, dari pengumuman sampai DRH</li><li>Peluang lolos per formasi dan skor target 50% / 80%</li><li>Ranking nasional, per instansi, dan per formasi dari nilai tryout terverifikasi</li></ul>
-    <form id="orderForm" novalidate><label class="field">Email<input id="oEmail" type="email" inputmode="email" placeholder="nama@gmail.com"></label><label class="field">Nomor WhatsApp<input id="oWa" type="tel" inputmode="tel" placeholder="0812 3456 7890"></label><p class="err" id="orderErr"></p><button class="btn block" type="submit">Lanjut ke pembayaran</button></form>
+    <form id="orderForm" novalidate>${S.akun ? `<p class="note">Premium akan aktif di akun <b>${esc(S.akun.email)}</b>.</p>` : `<label class="field">Email<input id="oEmail" type="email" inputmode="email" placeholder="nama@gmail.com"></label>`}<label class="field">Nomor WhatsApp<input id="oWa" type="tel" inputmode="tel" placeholder="0812 3456 7890"></label><p class="err" id="orderErr"></p><button class="btn block" type="submit">Lanjut ke pembayaran</button></form>
     <p class="note" style="margin-top:10px">Pembayaran via transfer bank. Kami tidak meminta NIK atau akun SSCASN kamu.</p>`;
 }
 let poll = null;
-function startPoll() { clearInterval(poll); if (SNAP || !S.order) return; poll = setInterval(async () => { try { const d = await gas("status", { order_id: S.order.order_id }); if (d.status === "paid") activate(d.token); else if (d.status === "rejected" || d.status === "expired") { clearInterval(poll); const m = $("#payMsg"); if (m) m.textContent = d.status === "expired" ? "Order kedaluwarsa. Buat order baru ya." : "Pembayaran belum kami temukan. Hubungi admin via WA."; } } catch (e) {} }, 15000); }
-async function activate(token) { clearInterval(poll); S.token = token; store.set("token", token); S.order = null; store.set("order", null); await checkPlan(); closeSheets(); if (!SNAP) await reloadFormasi(); renderView(); toast("Premium aktif. Selamat berburu formasi!"); }
+function startPoll() { clearInterval(poll); if (SNAP || !S.order) return; const mulai = Date.now(); poll = setInterval(async () => { if (Date.now() - mulai > 10 * 60 * 1000) { clearInterval(poll); const m = $("#payMsg"); if (m) { m.style.color = ""; m.textContent = "Pengecekan otomatis berhenti. Kalau sudah transfer, tekan tombol Kirim bukti / Saya sudah transfer untuk cek lagi."; } return; } try { const d = await gas("status", { order_id: S.order.order_id }); if (d.status === "paid") activate(d.token); else if (d.status === "rejected" || d.status === "expired") { clearInterval(poll); const m = $("#payMsg"); if (m) m.textContent = d.status === "expired" ? "Order kedaluwarsa. Buat order baru ya." : "Pembayaran belum kami temukan. Hubungi admin via WA."; } } catch (e) {} }, 30000); }
+async function activate(token) { clearInterval(poll); if (SNAP || !S.sesi) S.token = token; store.set("token", token); S.order = null; store.set("order", null); await checkPlan(); closeSheets(); if (!SNAP) await reloadFormasi(); renderView(); toast("Premium aktif. Selamat berburu formasi!"); }
 function profilView() {
   const p = S.prof;
   $("#payPanel").innerHTML = `<div class="phead"><h2 id="pTitle">Profil kelayakan</h2><button class="x" data-close aria-label="Tutup">×</button></div><p class="note">Dipakai untuk menandai formasi yang syaratnya kamu penuhi. Tersimpan di perangkat ini saja.</p>
@@ -675,7 +776,7 @@ document.addEventListener("submit", async (e) => {
     // pakai jurusan yang persis sama kalau ada, kalau tidak ambil saran teratas
     const res = await DATA.jurusan(q).catch(() => []); const pas = res.find((x) => key(x.jurusan) === key(q)) || res[0];
     if (pas) pickJurusan(pas.jurusan); else { $("#suggList").innerHTML = `<li aria-disabled="true">Jurusan tidak ditemukan di seleksi ini</li>`; $("#suggList").hidden = false; } }
-  if (id === "orderForm") { const email = $("#oEmail").value.trim(), wa = $("#oWa").value.trim(), err = $("#orderErr");
+  if (id === "orderForm") { const email = S.akun ? S.akun.email : $("#oEmail").value.trim(), wa = $("#oWa").value.trim(), err = $("#orderErr");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Masukkan email yang valid."; return; } if (wa.replace(/\D/g, "").length < 10) { err.textContent = "Masukkan nomor WhatsApp yang valid."; return; } err.textContent = "";
     const ob = e.target.querySelector("button[type=submit]"); if (ob?.disabled) return; const obTxt = ob?.textContent; if (ob) { ob.disabled = true; ob.textContent = "Memproses…"; }
     try { const o = SNAP ? { order_id: "RFDEMO" + Math.floor(Math.random() * 1e4), amount: CONFIG.HARGA + 1 + Math.floor(Math.random() * 499), bank: { name: "Bank", account: "nomor rekening kamu", holder: "nama kamu" }, admin_wa: null } : await gas("order", {}, { email, wa }); S.order = { ...o, status: "pending" }; store.set("order", S.order); payView(); startPoll(); } catch (x) { err.textContent = x.message; } finally { if (ob) { ob.disabled = false; ob.textContent = obTxt; } } }
@@ -687,7 +788,7 @@ document.addEventListener("submit", async (e) => {
     const fd = new FormData(); fd.set("twk", v.twk); fd.set("tiu", v.tiu); fd.set("tkp", v.tkp); if (nick) fd.set("nickname", nick); fd.set("bukti", file); err.textContent = ""; btn.disabled = true; btn.textContent = "Membaca bukti…";
     try { const r = await DATA.upload(fd); if (!SNAP) await checkPlan(); toast(`Terverifikasi: ${r.total}${r.platform ? " · " + r.platform : ""}`); renderNilai(); } catch (x) { err.innerHTML = esc(x.message) + (x.data?.alasan ? "<ul class='list'>" + x.data.alasan.map((a) => `<li>${esc(a)}</li>`).join("") + "</ul>" : ""); btn.disabled = false; btn.textContent = "Verifikasi dan masuk ranking"; } }
 });
-$("#btnPremium").onclick = openPay; $("#btnRestore").onclick = restoreView; $("#btnProfil").onclick = profilView;
+$("#btnPremium").onclick = openPay; $("#akunBtn").onclick = akunView; $("#btnProfil").onclick = profilView;
 $("#btnMore").onclick = () => { S.shown += 60; renderFormasi(); };
 $("#btnReset").onclick = async () => { $("#fJab").value = ""; $("#fLok").value = ""; $("#fJenis").value = ""; $("#fIns").value = ""; $("#fLayak").checked = false; pickJurusan(""); await refreshJabatan(); };
 ["#fSort", "#fLayak"].forEach((s) => $(s).addEventListener("change", renderFormasi));
@@ -709,9 +810,101 @@ $("#suggList").addEventListener("click", (e) => { const li = e.target.closest("l
 document.addEventListener("click", (e) => { if (!e.target.closest(".sugg")) $("#suggList").hidden = true; });
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (["formasi", "instansi", "nilai", "ranking"].includes(v) && v !== S.view) { S.view = v; renderView(); } });
 
+/* ================= akun & gerbang masuk ================= */
+function akunView() {
+  $("#payPanel").innerHTML = `<div class="phead"><h2 id="pTitle">Akun kamu</h2><button class="x" data-close aria-label="Tutup">×</button></div>
+    <p style="margin:0">${esc(S.akun?.nama || "")}</p><p class="note" style="margin-top:2px">${esc(S.akun?.email || "")}</p>
+    <p>${S.premium ? "Premium aktif di akun ini." : "Akun ini belum Premium."}</p>
+    <div class="row">${S.premium ? "" : `<button class="btn" data-pay>Buka Premium</button>`}<button class="save" id="btnKeluar">Keluar</button></div>`;
+  openSheet("#paySheet"); $("#btnKeluar").onclick = () => keluar(false);
+}
+function keluar(kedaluwarsa) {
+  S.sesi = ""; S.akun = null; S.premium = false; S.token = ""; store.set("sesi", ""); store.set("akun", null); store.set("token", "");
+  try { window.google?.accounts?.id?.disableAutoSelect(); } catch (e) {}
+  closeSheets(); bukaGerbang(kedaluwarsa ? "Sesi kamu sudah berakhir. Masuk lagi ya." : "");
+}
+let gMode = "sandi", gDaftar = false, gKodeTahap = 0, gLupa = false;
+function isiPapan() {
+  const per = new Map(); SN.rows.forEach((f) => { const k = f.jabatan + "|" + f.instansi; const x = per.get(k) || { jab: title(f.jabatan), ins: insOf(f.instansi).singkat || title(f.instansi), n: 0 }; x.n += Number(f.kuota) || 0; per.set(k, x); });
+  const hitung = {}, top = [...per.values()].sort((a, b) => b.n - a.n).filter((x) => (hitung[x.ins] = (hitung[x.ins] || 0) + 1) <= 2).slice(0, 5), total = SN.rows.reduce((a, f) => a + (Number(f.kuota) || 0), 0);
+  $("#gHead").textContent = `${num(SN.rows.length)} formasi CPNS 2026 sudah tayang di SSCASN`;
+  $("#gLead").textContent = `Total ${num(total)} kebutuhan. Cari yang sesuai jurusanmu, cek syaratnya, dan lihat peluangmu sebelum daftar.`;
+  $("#gPapan").innerHTML = top.map((x) => `<li><b>${esc(x.jab)}</b><span>${esc(x.ins)}</span><span class="n">${num(x.n)}<small>kebutuhan</small></span></li>`).join("");
+  $("#gSrc").textContent = "Jabatan dengan kebutuhan terbanyak. Data dari SSCASN, dicek ulang tiap 30 menit.";
+}
+function gSet() {
+  $$("[data-gmode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.gmode === gMode)));
+  $("#gSandi").hidden = gMode !== "sandi"; $("#gKode").hidden = gMode !== "kode";
+  $("#gNamaWrap").hidden = !gDaftar; $("#gSandiBtn").textContent = gDaftar ? "Buat akun" : "Masuk";
+  $("#gPass").autocomplete = gDaftar ? "new-password" : "current-password";
+  $("#gDaftarTxt").innerHTML = gDaftar ? `Sudah punya akun? <button type="button" class="linkbtn" id="gKeDaftar">Masuk</button>` : `Belum punya akun? <button type="button" class="linkbtn" id="gKeDaftar">Daftar</button>`;
+  $("#gTitle").textContent = gLupa ? "Atur ulang kata sandi" : gDaftar ? "Buat akun RadarFormasi" : "Masuk untuk mulai mencari";
+  $("#gKodeWrap").hidden = gKodeTahap < 1; $("#gBaruWrap").hidden = !(gLupa && gKodeTahap >= 1); $("#gKodeUlang").hidden = gKodeTahap < 1;
+  $("#gKodeBtn").textContent = gKodeTahap < 1 ? "Kirim kode" : gLupa ? "Simpan kata sandi dan masuk" : "Masuk";
+  $("#gErr").textContent = "";
+}
+let gsiSiap = false;
+function pasangGoogle() {
+  const wrap = $("#gGoogleWrap");
+  if (!CONFIG.GOOGLE_CLIENT_ID || SNAP) { wrap.hidden = true; return; }
+  const render = () => { try {
+    if (!gsiSiap) { google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_CLIENT_ID, callback: (r) => masuk("google", { credential: r.credential }), ux_mode: "popup", use_fedcm_for_prompt: true }); gsiSiap = true; }
+    google.accounts.id.renderButton($("#gGoogle"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", width: Math.min(400, $("#gGoogle").clientWidth || 320), locale: "id" });
+  } catch (e) { wrap.hidden = true; } };
+  if (window.google?.accounts?.id) return render();
+  const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.onload = render; sc.onerror = () => (wrap.hidden = true); document.head.appendChild(sc);
+}
+function bukaGerbang(pesan) {
+  document.body.classList.add("terkunci"); $("#gate").hidden = false; isiPapan(); gSet(); pasangGoogle();
+  if (pesan) $("#gErr").textContent = pesan; window.scrollTo(0, 0);
+}
+let lanjutSetelahMasuk = null;
+async function masuk(aksi, data) {
+  const err = $("#gErr"), tombol = $("#gate").querySelectorAll("button[type=submit]");
+  err.textContent = ""; tombol.forEach((b) => (b.disabled = true));
+  try {
+    const d = SNAP ? { sesi: "demo", akun: { email: data.email || "demo@contoh.com", nama: data.nama || "", terverifikasi: true } } : await gas(aksi, {}, data);
+    S.sesi = d.sesi; S.akun = d.akun; store.set("sesi", d.sesi); store.set("akun", d.akun);
+    document.body.classList.remove("terkunci"); $("#gate").hidden = true;
+    if (lanjutSetelahMasuk) { const f = lanjutSetelahMasuk; lanjutSetelahMasuk = null; await f(); }
+    toast(d.akun.nama ? `Halo, ${d.akun.nama}` : "Kamu sudah masuk");
+  } catch (x) { err.textContent = x.message; }
+  finally { tombol.forEach((b) => (b.disabled = false)); }
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-gmode],#gKeDaftar,#gLupa,#gKodeUlang"); if (!t) return;
+  if (t.dataset.gmode) { gMode = t.dataset.gmode; gLupa = false; gKodeTahap = 0; }
+  else if (t.id === "gKeDaftar") { gDaftar = !gDaftar; gLupa = false; }
+  else if (t.id === "gLupa") { gMode = "kode"; gLupa = true; gKodeTahap = 0; $("#gKEmail").value = $("#gEmail").value; }
+  else if (t.id === "gKodeUlang") { gKodeTahap = 0; }
+  gSet();
+});
+document.addEventListener("submit", async (e) => {
+  const id = e.target.id; if (id !== "gSandi" && id !== "gKode") return; e.preventDefault(); e.stopImmediatePropagation();
+  const err = $("#gErr");
+  if (id === "gSandi") {
+    const email = $("#gEmail").value.trim(), password = $("#gPass").value, nama = $("#gNama").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Email belum benar."; return; }
+    if (password.length < 8) { err.textContent = "Kata sandi minimal 8 karakter."; return; }
+    return masuk(gDaftar ? "daftar" : "masuk", { email, password, nama });
+  }
+  const email = $("#gKEmail").value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Email belum benar."; return; }
+  if (gKodeTahap < 1) {
+    const b = $("#gKodeBtn"); b.disabled = true;
+    try { if (!SNAP) await gas("kirim_kode", {}, { email }); gKodeTahap = 1; gSet(); const info = $("#gKodeInfo"); info.hidden = false; info.textContent = `Kode sudah dikirim ke ${email}. Cek juga folder Spam.`; $("#gKodeIn").focus(); }
+    catch (x) { err.textContent = x.message; } finally { b.disabled = false; }
+    return;
+  }
+  const kode = $("#gKodeIn").value.trim(); if (!/^\d{6}$/.test(kode)) { err.textContent = "Masukkan 6 angka dari email."; return; }
+  if (gLupa) { const password = $("#gBaru").value; if (password.length < 8) { err.textContent = "Kata sandi minimal 8 karakter."; return; } return masuk("atur_sandi", { email, kode, password }); }
+  return masuk("masuk_kode", { email, kode });
+}, true);
+
 /* start */
 (async () => {
   try { SN = await loadSnapshot(); } catch (e) { $("#grid").innerHTML = `<div class="empty err">Data formasi gagal dimuat. Muat ulang halaman.</div>`; return; }
+  if (CONFIG.WAJIB_LOGIN && !S.sesi) { await new Promise((ok) => { lanjutSetelahMasuk = ok; bukaGerbang(""); }); }
   await checkPlan();
   S.meta = await DATA.meta().catch(() => ({ events: [] }));
   if (!S.meta.events.some((e) => e.event === S.event)) S.event = CONFIG.EVENT_DEFAULT;
