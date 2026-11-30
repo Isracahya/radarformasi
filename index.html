@@ -658,7 +658,7 @@ document.addEventListener("click", async (e) => {
       try { const r = SNAP ? { ok: true, status: "cocok", alasan: [] } : await gas("bukti", {}, { order_id: S.order.order_id, bukti: await fileB64(f), mime: f.type || "image/jpeg" });
         if (r.status === "paid") { startPoll(); }
         else if (r.status === "cocok") { m.innerHTML = "✓ Bukti diterima: nominal dan rekening tujuan cocok. Premium aktif otomatis begitu admin mengonfirmasi uang masuk."; m.style.color = "var(--ok)"; }
-        else { m.innerHTML = "Bukti sudah terkirim, tapi ada yang perlu dicek:<ul class='list'>" + (r.alasan || []).map((a) => `<li>${esc(a)}</li>`).join("") + "</ul>Kalau nominalnya beda, transfer kekurangannya atau hubungi admin via WhatsApp."; m.style.color = "var(--warn)"; }
+        else { m.innerHTML = "Bukti sudah terkirim, tapi ada yang perlu dicek:<ul class='list'>" + (r.alasan || []).map((a) => `<li>${esc(a)}</li>`).join("") + "</ul>" + ((r.alasan || []).some((a) => /Nominal/.test(a)) ? "Kalau nominalnya beda, transfer kekurangannya atau hubungi admin via WhatsApp." : "Kalau buktinya sudah benar, tenang saja, admin tetap mengecek mutasi rekening."); m.style.color = "var(--warn)"; }
       } catch (x) { m.textContent = x.message; m.style.color = ""; }
       t.disabled = false; t.textContent = "Kirim bukti / Saya sudah transfer";
     }
