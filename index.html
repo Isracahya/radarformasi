@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RadarFormasi CPNS 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: teman yang paham seleksi, lugas, angka dan sumber dulu
+   IDEA: papan pengumuman seleksi — kuota, pesaing, peringkatmu, syarat bercap sumber
+   PICTURE: alat pencarian dan papan ranking itu sendiri
+   COLOUR and TYPE: teal tua dominan, kertas putih, koral untuk peluang/posisi; Plus Jakarta Sans
+   LAYOUT: header teal + tab, daftar kartu, lembar detail dari bawah */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f7,#0c1213);--card:light-dark(#fff,#141c1e);--ink:light-dark(#12181b,#e9eff0);--mute:light-dark(#56636a,#9aa9ae);
+--line2:light-dark(#dfe5e7,#263235);--teal:#0d5c63;--teal2:light-dark(#0d5c63,#5fc3c9);--tealbg:light-dark(#e3f1f1,#123033);
+--coral:light-dark(#c9431c,#ff8a63);--coralbg:light-dark(#fdebe4,#3a1d14);--ok:light-dark(#1b7a45,#6fd39a);--okbg:light-dark(#e6f4ec,#12301f);
+--warn:light-dark(#9a5800,#f2b65a);--warnbg:light-dark(#fdf1de,#33260f);--bad:light-dark(#b42318,#ff8f85);--badbg:light-dark(#fdeceb,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+a{color:var(--teal2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--teal);color:#fff}
+.bar{display:flex;align-items:center;gap:10px;min-height:60px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;margin-right:auto}
+.chip{font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.chip.pro{background:#ffd9cc;color:#6b2410;font-weight:700}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:0;font-weight:700;background:var(--coral);color:#fff;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.light{background:#fff;color:var(--teal)}.btn.block{width:100%}
+.btn.sec{background:transparent;border:1.5px solid var(--teal2);color:var(--teal2)}
+.nav{display:flex;gap:4px;overflow-x:auto}
+.nav button{background:none;border:0;color:#cfe7e8;padding:12px 14px;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap;min-height:48px}
+.nav button[aria-selected=true]{color:#fff;border-color:#ff8a63}
+.hero{padding:16px 0 22px}
+.hero h1{font-size:clamp(24px,4vw,40px);line-height:1.08;margin:4px 0 14px;letter-spacing:-.025em;text-wrap:balance;max-width:22ch}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:#fff;border-radius:16px;padding:8px;color:#12181b}
+.search input{border:0;font-size:17px;padding:10px 12px;background:transparent;width:100%}
+.search input:focus{outline:none}.search:focus-within{box-shadow:0 0 0 3px #ffb59c}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.filters select,.pill{min-height:44px;border-radius:12px;border:0;padding:0 10px;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+.filters option{color:#12181b}
+.prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.pill input{width:18px;height:18px;accent-color:#ff8a63}
+.sugg{position:relative}
+.sugg ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:300px;overflow:auto}
+.sugg li{padding:10px 12px;border-radius:8px;cursor:pointer}.sugg li:hover,.sugg li.on{background:var(--tealbg)}
+.strip{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:baseline;padding:18px 0 6px}
+.strip div{font-size:14px;color:var(--mute)}.strip b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
+button.card:hover{transform:translateY(-2px);border-color:var(--teal2)}
+.card h3{margin:0;font-size:16px;line-height:1.3}.ins{font-size:14px;color:var(--mute);margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal2);font-weight:500;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px dashed var(--line2);padding-top:10px}
+.nums div{font-size:12px;color:var(--mute)}.nums b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lock{filter:blur(5px);user-select:none}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.meter i{flex:1;height:6px;border-radius:9px;background:var(--line2);position:relative;overflow:hidden}.meter i span{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.peluang{display:flex;justify-content:space-between;align-items:center;background:var(--coralbg);color:var(--coral);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700}.peluang b{font-size:20px}
+.empty{grid-column:1/-1;text-align:center;padding:36px 16px;color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(6,18,20,.55)}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px max(4vw,18px) 28px;animation:up .22s ease-out}
+@media(min-width:780px){.sheet{align-items:center}.panel{border-radius:22px}}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.card{transition:none}}
+.phead{display:flex;gap:12px;align-items:flex-start}.phead h2{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.15;flex:1}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:transparent;font-size:22px;flex:none}
+.sec{margin-top:20px}.sec h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kv div{background:var(--bg);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.kv b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl td,.tbl th{padding:8px 6px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:500}.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td:first-child{color:var(--mute);width:38%}
+.tbl.rank td:first-child{width:auto;color:var(--ink);font-weight:700}
+.tbl tr.me{background:var(--coralbg)}
+ul.list{margin:0;padding-left:20px}ul.list li{margin:3px 0}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big div{border-radius:14px;padding:14px;background:var(--coralbg);color:var(--coral)}
+.big b{display:block;font-size:clamp(30px,6vw,42px);line-height:1;letter-spacing:-.03em}.big small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.box{border-radius:14px;padding:12px 14px;background:var(--bg);font-size:14px}
+.box.ok{background:var(--okbg)}.box.warn{background:var(--warnbg)}.box.bad{background:var(--badbg)}
+.fig{position:relative;height:150px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--teal2);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;margin-bottom:12px}
+.field input,.field select{min-height:46px;border-radius:12px;border:1.5px solid var(--line2);padding:0 12px;font-size:16px;background:var(--bg)}
+.f2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.pay{background:var(--tealbg);border-radius:16px;padding:16px;margin:12px 0}
+.pay .amt{font-size:clamp(30px,7vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--teal2);font-variant-numeric:tabular-nums}
+.copy{min-height:36px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--teal2);background:transparent;color:var(--teal2);font-weight:700;font-size:13px}
+.ben{list-style:none;padding:0;margin:12px 0}.ben li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line2)}
+.ben li::before{content:"";position:absolute;left:4px;top:13px;width:14px;height:8px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.price{font-size:40px;font-weight:800;letter-spacing:-.03em}.price small{font-size:15px;color:var(--mute);font-weight:500}
+.save{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line2);background:transparent;font-weight:700}
+.save[aria-pressed=true]{background:var(--coralbg);color:var(--coral);border-color:var(--coral)}
+.hero2{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:18px;margin:18px 0}
+.rankbig{font-size:clamp(40px,8vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--coral)}
+.sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sub3 div{border-radius:12px;padding:10px;background:var(--bg);font-size:13px;color:var(--mute)}.sub3 b{display:block;font-size:22px;color:var(--ink)}
+.bar2{height:8px;border-radius:9px;background:var(--line2);margin-top:6px;position:relative;overflow:hidden}.bar2 span{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.rek h5{margin:0 0 6px;font-size:14px}
+.rek button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line2);padding:9px 0;font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line2);background:var(--card)}
+.seg button[aria-pressed=true]{background:var(--teal2);color:var(--card);border-color:var(--teal2);font-weight:700}
+.drop{border:2px dashed var(--line2);border-radius:14px;padding:16px;text-align:center;font-size:14px;color:var(--mute);cursor:pointer;display:block}
+.drop.has{border-color:var(--teal2);color:var(--ink)}
+footer{border-top:1px solid var(--line2);padding:22px 0 90px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.chip.hide{display:none}.f2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .navwrap{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--teal);padding-bottom:env(safe-area-inset-bottom)}.nav{justify-content:space-around}.nav button{flex:1;padding:10px 4px;font-size:13px;border-bottom:0;border-top:3px solid transparent}}
+@media(max-width:480px){.logo{font-size:17px}#planChip:not(.pro){display:none}#btnPremium{min-height:40px;padding:8px 12px;font-size:14px}.search{grid-template-columns:1fr}.big{grid-template-columns:1fr}.sub3 b{font-size:18px}}
+</style>
+<style>
+.evtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.evtabs button{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:0;background:rgba(255,255,255,.14);color:#fff;white-space:nowrap;font-weight:500}
+.evtabs button[aria-pressed=true]{background:#fff;color:var(--teal);font-weight:700}
+.filters input{min-height:44px;border-radius:12px;border:0;padding:0 12px;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+.filters input::placeholder{color:#cfe7e8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;padding:4px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line2)}
+.chips span.hit{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+ol.req{margin:0;padding-left:22px}ol.req li{margin:0 0 12px;font-size:14px;line-height:1.55}
+.badge{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--badbg);color:var(--bad)}
+.badge.s{background:var(--warnbg);color:var(--warn)}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.tl li.now{background:var(--coralbg);margin:0 -8px;padding:8px;border-radius:10px}.tl li.done{color:var(--mute)}
+.tl time{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.more{display:block;margin:0 auto 30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#fff" stroke-width="2.4" opacity=".5"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 14 L24 6" stroke="#ff8a63" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="14" r="2.4" fill="#ff8a63"/></svg>RadarFormasi</div>
+      <span class="chip hide" id="syncInfo">Memuat…</span>
+      <span class="chip" id="planChip">Gratis</span>
+      <button class="btn light" id="btnPremium">Buka Premium</button>
+    </div>
+    <div class="navwrap"><nav class="nav" role="tablist" aria-label="Menu">
+      <button role="tab" data-view="formasi" aria-selected="true">Formasi</button>
+      <button role="tab" data-view="instansi" aria-selected="false">Instansi</button>
+      <button role="tab" data-view="nilai" aria-selected="false">Nilaiku</button>
+      <button role="tab" data-view="ranking" aria-selected="false">Ranking</button>
+    </nav></div>
+    <section class="hero" id="heroFormasi">
+      <h1>Semua formasi CPNS 2026, lengkap dengan persyaratan, jadwal, dan peluangmu</h1>
+      <p style="margin:0 0 12px;opacity:.85">Seleksi CASN Nasional 2026 · CPNS · 24 instansi pusat</p>
+      <div class="sugg">
+        <form class="search" id="searchForm" autocomplete="off">
+          <input id="q" type="search" placeholder="Jurusan kamu, mis. S-1 AKUNTANSI" aria-label="Nama pendidikan">
+          <button class="btn" type="submit">Cari</button>
+        </form>
+        <ul id="suggList" hidden></ul>
+      </div>
+      <div class="filters">
+        <select id="fJab" aria-label="Nama jabatan"><option value="">Semua jabatan</option></select>
+        <input id="fLok" type="search" placeholder="Lokasi, mis. Jakarta" aria-label="Lokasi formasi">
+        <select id="fJenis" aria-label="Jenis formasi"><option value="">Semua jenis formasi</option></select>
+        <select id="fIns" aria-label="Instansi"><option value="">Semua instansi</option></select>
+      </div>
+      <div class="prow">
+        <select class="pill" id="fSort" aria-label="Urutkan"><option value="kuota">Urutkan: kebutuhan terbanyak</option><option value="peluang">Urutkan: peluang terbaik</option><option value="gaji">Urutkan: gaji tertinggi</option><option value="usia">Urutkan: batas usia tertinggi</option></select>
+        <button class="pill" id="btnProfil">Profil kelayakan: <b id="profilSum">belum diisi</b></button>
+        <label class="pill"><input type="checkbox" id="fLayak"> Hanya yang aku memenuhi syarat</label>
+        <button class="pill" id="btnReset">Reset</button>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="vFormasi">
+    <div class="strip" id="strip"></div>
+    <p class="note" id="srcNote"></p>
+    <div class="grid" id="grid"></div>
+    <button class="btn sec more" id="btnMore" hidden>Tampilkan lebih banyak</button>
+  </section>
+  <section id="vInstansi" hidden>
+    <div class="strip" id="insStrip"></div>
+    <p class="note" id="insNote"></p>
+    <div class="grid" id="insGrid"></div>
+  </section>
+  <section id="vNilai" hidden></section>
+  <section id="vRanking" hidden></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>RadarFormasi bukan situs resmi BKN atau KemenPANRB.</b> Data formasi, persyaratan administrasi, dan jadwal diambil dari portal publik SSCASN dan diperbarui berkala. Syarat tambahan dibaca dari pengumuman resmi tiap instansi, dengan tautan ke dokumen sumbernya. Keputusan akhir tetap mengikuti pengumuman resmi instansi. Pendaftaran dilakukan di <a href="https://daftar-sscasn.bkn.go.id/" target="_blank" rel="noopener">daftar-sscasn.bkn.go.id</a>. Angka peluang adalah estimasi statistik, bukan jaminan. Kami tidak pernah meminta NIK atau password SSCASN kamu.</p>
+    <p><button class="save" id="btnRestore">Pulihkan akses premium</button></p>
+  </div>
+</footer>
+
+<div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="detailPanel"></div></div>
+<div class="sheet" id="paySheet" role="dialog" aria-modal="true" aria-labelledby="pTitle"><div class="panel" id="payPanel"></div></div>
+
+<script>
+{
+/* ================= KONFIGURASI =================
+   Data formasi selalu dari sscasn.json, yang diperbarui GitHub Actions tiap 30 menit dari SSCASN.
+   GAS_URL = URL Web App Apps Script (diakhiri /exec). Kosong = mode demo: pembayaran, nilai, dan ranking disimulasikan. */
+const CONFIG = { GAS_URL: "", DATA_URL: "sscasn.json", STATUS_URL: "status.json", HARGA: 29000, ACUAN_USIA: "2026-12-21", EVENT_DEFAULT: "Seleksi CASN Nasional 2026" };
+const SNAP = !CONFIG.GAS_URL; // true = mode demo (tanpa backend)
+
+/* ================= util ================= */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// teks persyaratan SSCASN berisi <b>: escape semua, lalu izinkan kembali tag format dasar saja
+const safeHtml = (s) => esc(s).replace(/&lt;(\/?)(b|strong|i|em|u)&gt;/gi, "<$1$2>").replace(/&lt;br\s*\/?&gt;/gi, "<br>").replace(/\r?\n/g, "<br>");
+const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
+const jt = (n) => (n / 1e6).toFixed(1).replace(".", ",") + " jt";
+const num = (n) => (n == null ? "–" : Math.round(n).toLocaleString("id-ID"));
+const key = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const ago = (t) => { if (!t) return "–"; const m = Math.round((Date.now() / 1000 - t) / 60); return m < 1 ? "baru saja" : m < 60 ? m + " menit lalu" : m < 1440 ? Math.round(m / 60) + " jam lalu" : Math.round(m / 1440) + " hari lalu"; };
+const tgl = (s, opt = { day: "numeric", month: "short", year: "numeric" }) => { if (!s) return ""; s = String(s); const d = new Date((s.length === 10 ? s + "T00:00:00" : s.replace(" ", "T")) + "+07:00"); return isNaN(d) ? "" : d.toLocaleDateString("id-ID", opt); };
+const KECIL = new Set(["dan", "di", "ke", "dari", "pada", "untuk", "atau", "yang"]);
+const title = (s) => { s = String(s || ""); if (s !== s.toUpperCase()) return s; return s.toLowerCase().replace(/\S+/g, (w, i) => (/^(i{1,3}|iv|v|vi{0,3}|ri|djp|tni|polri|bmn|sdm|ti|it)$/i.test(w) ? w.toUpperCase() : i > 0 && KECIL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))); };
+const store = { get(k, d) { try { const v = localStorage.getItem("rf_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("rf_" + k, JSON.stringify(v)); } catch (e) {} } };
+
+/* ================= LOGIKA BERSAMA (sama dengan worker/src/peluang.js) ================= */
+const ASUMSI = { meanPesaing: 300, sdPesaing: 45, pg: { twk: 65, tiu: 80, tkp: 166 }, rasioMS: 0.8, rasioNasional: 20, hadir: 0.9, sdTryout: 20 };
+function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(x ** 2))); }
+const normCdf = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+function normInv(p) { p = Math.min(1 - 1e-9, Math.max(1e-9, p));
+  const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924], b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857], c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878], d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+  if (p < 0.02425) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p > 0.97575) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  const q = p - 0.5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+function binomCdf(k, n, p) { if (k < 0) return 0; if (k >= n || p <= 0) return 1; if (p >= 1) return 0;
+  if (n > 3000) { const mu = n * p, sd = Math.sqrt(n * p * (1 - p)); return normCdf((k + 0.5 - mu) / sd); }
+  const lp = Math.log(p), lq = Math.log(1 - p); let lc = 0, sum = 0; for (let i = 0; i <= k; i++) { if (i > 0) lc += Math.log(n - i + 1) - Math.log(i); sum += Math.exp(lc + i * lp + (n - i) * lq); } return Math.min(1, sum); }
+function estimasiPesaing(f, ref, a = ASUMSI) {
+  if (f.ms > 0) return { n: f.ms, basis: "ms" };
+  if (f.pelamar > 0) return { n: Math.round(f.pelamar * a.rasioMS), basis: "pelamar" };
+  if (ref?.peserta_skd && ref.kuota) return { n: Math.max(f.kuota + 1, Math.round(f.kuota * ref.peserta_skd / ref.kuota)), basis: "rasio2024", rasio: Math.round(ref.peserta_skd / ref.kuota) };
+  return { n: Math.max(f.kuota + 1, Math.round(f.kuota * a.rasioNasional)), basis: "rasio_nasional", rasio: a.rasioNasional };
+}
+function estimasi(f, sk, ref = null, a = ASUMSI) {
+  const ep = estimasiPesaing(f, ref, a), pesaing = ep.n, skd = (+sk.twk || 0) + (+sk.tiu || 0) + (+sk.tkp || 0);
+  const lewatPG = sk.twk >= a.pg.twk && sk.tiu >= a.pg.tiu && sk.tkp >= a.pg.tkp, n = Math.max(0, Math.round(pesaing * a.hadir) - 1);
+  let mean = a.meanPesaing, basis = "asumsi";
+  if (ref?.skd_min_lolos && ref.peserta_skd > 3 * ref.kuota) { mean = ref.skd_min_lolos - a.sdPesaing * normInv(1 - (3 * ref.kuota) / ref.peserta_skd); basis = "2024"; }
+  if (!lewatPG) return { pesaing, pesaingBasis: ep.basis, rasio: ep.rasio, skd, lewatPG, skb: 0, akhir: 0, mean, basis };
+  let skb = 0, akhir = 0, w = 0;
+  for (let i = -10; i <= 10; i++) { const z = i / 4, wt = Math.exp(-(z ** 2) / 2), p = 1 - normCdf((skd + z * a.sdTryout - mean) / a.sdPesaing); skb += wt * binomCdf(3 * f.kuota - 1, n, p); akhir += wt * binomCdf(f.kuota - 1, n, p); w += wt; }
+  const c = (v) => Math.min(0.99, Math.max(0.01, v / w));
+  return { pesaing, pesaingBasis: ep.basis, rasio: ep.rasio, skd, lewatPG, skb: c(skb), akhir: c(akhir), mean, basis };
+}
+function targetSkor(f, ref, target, a = ASUMSI) { let lo = 200, hi = 550; for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2, r = estimasi(f, { twk: a.pg.twk + 1, tiu: a.pg.tiu + 1, tkp: mid - a.pg.twk - a.pg.tiu - 2 }, ref, a); if (r.akhir >= target) hi = mid; else lo = mid; } return hi >= 549 ? null : Math.ceil(hi); }
+const GAPOK = { "II/a": 2184000, "II/b": 2385000, "II/c": 2485900, "II/d": 2591100, "III/a": 2785700, "III/b": 2903600, "III/c": 3026400 };
+const UANG_MAKAN = { II: 35000, III: 37000 };
+function golDariGroup(g) { g = String(g || ""); if (/S-3|Doktor|Subspesialis/i.test(g)) return "III/c"; if (/S-2|Profesi/i.test(g)) return "III/b"; if (/S-1|Diploma IV/i.test(g)) return "III/a"; if (/Diploma III/i.test(g)) return "II/c"; if (/SLTA|SMA|SMK/i.test(g)) return "II/a"; return "III/a"; }
+function estimasiGaji(gol, tukin) {
+  const g = GAPOK[gol] || GAPOK["III/a"], rows = [{ label: `Gaji pokok ${gol}, 80% selama CPNS`, nilai: Math.round(g * 0.8), dasar: "PP 5/2024" }, { label: "Uang makan (±21 hari kerja)", nilai: (UANG_MAKAN[gol.split("/")[0]] || 37000) * 21, dasar: "PMK standar biaya" }];
+  if (tukin?.nominal && tukin.kelas_cpns) { const n = tukin.nominal[String(tukin.kelas_cpns)]; if (n) rows.push({ label: `Tunjangan kinerja kelas ${tukin.kelas_cpns}${tukin.persen_cpns ? `, ${tukin.persen_cpns}% selama CPNS` : ""}`, nilai: Math.round(n * (tukin.persen_cpns || 100) / 100), dasar: tukin.sumber || "Perpres tukin instansi" }); }
+  return { rows, total: rows.reduce((s, r) => s + r.nilai, 0), adaTukin: rows.length > 2 };
+}
+const pct = (v) => (v <= 0.01 ? "<1%" : v >= 0.99 ? ">99%" : Math.round(v * 100) + "%");
+const ipkFmt = (v) => Number(v).toFixed(2).replace(".", ",");
+
+/* ================= instansi (24 pusat CPNS 2026 + nama di SSCASN) ================= */
+const INS = [["kemdiktisaintek", "Kemdiktisaintek", "Kementerian Pendidikan Tinggi, Sains, dan Teknologi"], ["kemendikdasmen", "Kemendikdasmen", "Kementerian Pendidikan Dasar dan Menengah"], ["kemenkes", "Kemenkes", "Kementerian Kesehatan"], ["bgn", "BGN", "Badan Gizi Nasional"], ["kemenag", "Kemenag", "Kementerian Agama"], ["kementan", "Kementan", "Kementerian Pertanian"], ["kemenhut", "Kemenhut", "Kementerian Kehutanan"], ["kkp", "KKP", "Kementerian Kelautan dan Perikanan"], ["kemenkeu", "Kemenkeu", "Kementerian Keuangan"], ["bpkp", "BPKP", "Badan Pengawasan Keuangan dan Pembangunan"], ["bpk", "BPK", "Badan Pemeriksa Keuangan"], ["bps", "BPS", "Badan Pusat Statistik"], ["ma", "MA", "Mahkamah Agung RI"], ["kejaksaan", "Kejaksaan", "Kejaksaan Republik Indonesia"], ["kemenkum", "Kemenkum", "Kementerian Hukum"], ["imipas", "Kemenimipas", "Kementerian Imigrasi dan Pemasyarakatan"], ["kemenham", "KemenHAM", "Kementerian Hak Asasi Manusia"], ["bin", "BIN", "Badan Intelijen Negara"], ["bssn", "BSSN", "Badan Siber dan Sandi Negara"], ["polri", "Polri", "Kepolisian Negara"], ["kemenkop", "Kemenkop", "Kementerian Koperasi"], ["kemenpora", "Kemenpora", "Kementerian Pemuda dan Olahraga"], ["kemendukbangga", "Kemendukbangga/BKKBN", "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional"], ["kemlu", "Kemlu", "Kementerian Luar Negeri"]].map(([id, singkat, nama]) => ({ id, singkat, nama }));
+const INS_BY_NAMA = new Map(INS.map((i) => [key(i.nama), i]));
+const insOf = (nama) => INS_BY_NAMA.get(key(nama)) || { id: key(nama).replace(/ /g, "-"), singkat: nama, nama };
+const lokPendek = (lok, ins) => { const p = String(lok || "").split("|").map((s) => s.trim()).filter(Boolean); if (p.length > 1 && key(p[0]) === key(ins)) p.shift(); return p.slice(-2).join(" · ") || lok; };
+const jurList = (pend) => [...new Set(String(pend || "").split("|").map((s) => s.trim()).filter(Boolean))];
+
+/* ================= kelayakan (pakai data SSCASN asli: pendidikan & usia) ================= */
+const AKR = (s) => { s = key(s); if (!s) return 0; if (/\bunggul\b|\ba\b/.test(s)) return 3; if (/baik sekali|\bb\b/.test(s)) return 2; if (/\bbaik\b|\bc\b/.test(s)) return 1; return 0; };
+function usiaPada(lahir, acuan) { if (!lahir) return null; const l = new Date(lahir), a = new Date(acuan); let u = a.getFullYear() - l.getFullYear(); if (a < new Date(a.getFullYear(), l.getMonth(), l.getDate())) u--; return u; }
+function cekKelayakan(f, prof, extra) {
+  const out = [], push = (label, ok, info) => out.push({ label, ok, info });
+  const jur = prof.jurusan || S.jurusan;
+  if (jur && f.pendidikan) push("Kualifikasi pendidikan", jurList(f.pendidikan).some((p) => key(p) === key(jur)), jur);
+  const usia = usiaPada(prof.lahir, CONFIG.ACUAN_USIA);
+  if (usia != null && f.usia_max) push(`Usia ${f.usia_min || 18}–${f.usia_max} tahun`, usia >= (f.usia_min || 18) && usia <= f.usia_max, `Usiamu ${usia} tahun per ${tgl(CONFIG.ACUAN_USIA, { day: "numeric", month: "long", year: "numeric" })}`);
+  const sy = extra;
+  if (sy?.ipk_min) push(`IPK minimal ${ipkFmt(sy.ipk_min)}`, prof.ipk != null && +prof.ipk >= +sy.ipk_min, prof.ipk ? "IPK kamu " + ipkFmt(prof.ipk) : "IPK belum diisi");
+  if (sy?.akreditasi_prodi) push(`Akreditasi prodi ${sy.akreditasi_prodi}`, AKR(prof.akr) >= AKR(sy.akreditasi_prodi), prof.akr ? "Prodimu " + prof.akr : "Akreditasi belum diisi");
+  const tmin = prof.jk === "P" ? sy?.tinggi_min_wanita : sy?.tinggi_min_pria;
+  if (tmin) push(`Tinggi minimal ${tmin} cm`, +prof.tinggi >= tmin, prof.tinggi ? "Tinggimu " + prof.tinggi + " cm" : "Tinggi belum diisi");
+  if (sy?.tidak_buta_warna) push("Tidak buta warna", prof.butaWarna !== "ya", "");
+  const toefl = (sy?.sertifikat || []).map((s) => (/toefl[^0-9]*(\d{3})/i.exec(s) || [])[1]).find(Boolean);
+  if (toefl) push(`TOEFL minimal ${toefl}`, +prof.toefl >= +toefl, prof.toefl ? "TOEFL kamu " + prof.toefl : "Skor TOEFL belum diisi");
+  return out.length ? { items: out, ok: out.every((x) => x.ok), gagal: out.filter((x) => !x.ok) } : null;
+}
+
+/* ================= state ================= */
+const S = { view: "formasi", event: CONFIG.EVENT_DEFAULT, jurusan: store.get("jurusan", ""), token: store.get("token", ""), premium: false, nickname: store.get("nick", ""),
+  order: store.get("order", null), prof: store.get("prof", {}), skor: store.get("skorDemo", null), pilihan: store.get("pilihan", null), papanScope: "nasional", list: [], total: 0, kuota: 0, shown: 60, meta: null };
+let SN = null; // snapshot
+// Apps Script: GET untuk baca, POST (text/plain, tanpa preflight CORS) untuk tulis
+const gas = async (action, params = {}, body = null) => {
+  let r;
+  if (body) r = await fetch(CONFIG.GAS_URL, { method: "POST", body: JSON.stringify({ action, token: S.token || undefined, ...body }) });
+  else { const u = new URL(CONFIG.GAS_URL); u.searchParams.set("action", action); if (S.token) u.searchParams.set("token", S.token); Object.entries(params).forEach(([k, v]) => { if (v != null && v !== "") u.searchParams.set(k, v); }); r = await fetch(u); }
+  const d = await r.json().catch(() => ({ error: "Server sedang sibuk, coba lagi sebentar." }));
+  if (d.error) { const e = new Error(d.error); e.data = d; throw e; } return d;
+};
+const fileB64 = (file) => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.onerror = no; fr.readAsDataURL(file); });
+
+/* ================= snapshot loader ================= */
+async function loadSnapshot() {
+  const raw = await (await fetch(CONFIG.DATA_URL, { cache: "no-cache" })).json();
+  const d = raw.d, rows = raw.rows.map((r) => ({ id: r[0], event: d.ev[r[1]], jenis_pengadaan: d.jp[r[2]], instansi: d.ins[r[3]], jabatan_kode: r[4], jabatan: d.jab[r[5]], jenis_formasi: d.jf[r[6]], kuota: r[7], lokasi: r[8],
+    pendidikan: d.pend[r[9]], group_pendidikan: d.gp[r[10]], gaji_min: r[11], gaji_max: r[12], usia_min: r[13], usia_max: r[14], butuh_str: r[15], disabilitas: r[16], jobdesc: d.jd[r[17]], _req: raw.reqsets[r[18]], pelamar: r[19] ?? null, ms: r[20] ?? null }));
+  rows.forEach((f) => { f.instansi_id = insOf(f.instansi).id; f.jabatan_key = key(f.jabatan); f._jur = jurList(f.pendidikan).map(key); });
+  const tah = new Map(raw.tahapan.map((t) => [t.ev.trim() + "|" + t.ins, t]));
+  return { snapshot: raw.snapshot, rows, req: raw.req, tah };
+}
+function tahapanSnap(f) {
+  const t = SN.tah.get(f.event.trim() + "|" + f.instansi); if (!t) return { tahap: [], link: null };
+  const tahap = t.tahap.map((x) => ({ urutan: x.u, nama: x.n, mulai: x.a, akhir: x.b, link: x.l ? (/^https?:/i.test(x.l) ? x.l : "https://" + x.l) : null })).sort((a, b) => a.urutan - b.urutan);
+  const link = (tahap.find((x) => !x.nama && x.link) || tahap.find((x) => /pendaftaran/i.test(x.nama || "") && x.link) || {}).link || null;
+  return { tahap, link };
+}
+const REQ_STR = { id: "hardcode-str", nama: "Surat Tanda Register (STR) Tenaga Kesehatan", mandatory: 1, catatan: "Wajib Sesuai SE Dirjen SDM Kesehatan Nomor HK.02.02/F/4023/2026" };
+const REQ_DIS = [{ id: "hardcode-penyandang-disabilitas", nama: "Surat Keterangan Disabilitas dari Unit Kesehatan Pemerintah + Surat Disabilitas", mandatory: 1, jenis_formasi: "PENYANDANG DISABILITAS" }, { id: "hardcode-video-disabilitas", nama: "Link Video Disabilitas", mandatory: 1, jenis_formasi: "PENYANDANG DISABILITAS" }];
+
+/* ================= data adapter ================= */
+const DATA = {
+  async meta() {
+    const m = new Map(); SN.rows.forEach((f) => { const k = f.event + "|" + f.jenis_pengadaan; const x = m.get(k) || { event: f.event, jenis_pengadaan: f.jenis_pengadaan, formasi: 0, kuota: 0 }; x.formasi++; x.kuota += f.kuota; m.set(k, x); });
+    return { events: [...m.values()], last_sync: Date.parse(SN.snapshot) / 1000 };
+  },
+  async jurusan(q) {
+    const k = key(q), cnt = new Map();
+    SN.rows.forEach((f) => { if (f.event !== S.event) return; jurList(f.pendidikan).forEach((j) => { if (key(j).includes(k)) cnt.set(j, (cnt.get(j) || 0) + 1); }); });
+    return [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([jurusan, n]) => ({ jurusan, n }));
+  },
+  async jabatan() {
+    const m = new Map(); SN.rows.forEach((f) => { if (f.event === S.event && (!$("#fIns").value || f.instansi_id === $("#fIns").value)) m.set(f.jabatan, (m.get(f.jabatan) || 0) + 1); });
+    return [...m].sort((a, b) => a[0].localeCompare(b[0])).map(([jabatan, formasi]) => ({ jabatan, formasi }));
+  },
+  async formasi() {
+    const p = { event: S.event, jurusan: S.jurusan, instansi: $("#fIns").value, jabatan: $("#fJab").value, jenis: $("#fJenis").value, lokasi: $("#fLok").value.trim() };
+    const jk = key(p.jurusan), lk = key(p.lokasi);
+    const items = SN.rows.filter((f) => f.event === p.event && (!jk || f._jur.includes(jk)) && (!p.instansi || f.instansi_id === p.instansi) && (!p.jabatan || f.jabatan === p.jabatan) && (!p.jenis || f.jenis_formasi === p.jenis) && (!lk || key(f.lokasi).includes(lk)));
+    return { items, total: items.length, kuota: items.reduce((a, f) => a + f.kuota, 0) };
+  },
+  async detail(id) {
+    const f = { ...SN.rows.find((x) => x.id === id) }, P = S.premium, th = tahapanSnap(f), ins = insOf(f.instansi);
+    f.instansi_info = { id: ins.id, nama: ins.nama, singkatan: ins.singkat };
+    f.link_pengumuman = th.link; f.link_daftar = "https://daftar-sscasn.bkn.go.id/";
+    const list = f._req.map((i) => ({ id: "r" + i, nama: SN.req[i].n, mandatory: SN.req[i].m, jenis_formasi: SN.req[i].j }));
+    if (f.butuh_str) list.push(REQ_STR); if (f.jenis_formasi === "PENYANDANG DISABILITAS") list.push(...REQ_DIS);
+    f.persyaratan = P ? list : null; f.jumlah_persyaratan = list.length; f.tahapan = P ? th.tahap : null;
+    f.syarat_tambahan = { status: th.link ? "belum_dibaca" : "belum_ada", data: null, sumber: [], dokumen: th.link ? [{ jenis: "website", judul: "Pengumuman resmi " + ins.singkat, url: th.link }] : [] };
+    f.gaji = P ? { golongan: golDariGroup(f.group_pendidikan), ...estimasiGaji(golDariGroup(f.group_pendidikan), null) } : null;
+    f.ref2024 = null;
+    if (P && !SNAP) { // data tambahan dari backend: syarat instansi, pembanding 2024, tukin, peminat, skor terverifikasi
+      try { const x = await gas("extra", { instansi_id: f.instansi_id, jabatan: f.jabatan, lokasi: f.lokasi, formasi_id: f.id });
+        if (x.syarat_tambahan) { const d0 = f.syarat_tambahan.dokumen; f.syarat_tambahan = { ...x.syarat_tambahan, dokumen: x.syarat_tambahan.dokumen?.length ? x.syarat_tambahan.dokumen : d0 }; }
+        f.ref2024 = x.ref2024; f.peminat_app = x.peminat_app; f.posisi_formasi = x.posisi_formasi;
+        if (x.tukin) f.gaji = { golongan: f.gaji.golongan, ...estimasiGaji(f.gaji.golongan, x.tukin) };
+        if (x.skor) S.skor = x.skor;
+      } catch (e) { f.extra_error = e.message; }
+      if (S.skor) f.peluang = estimasi(f, S.skor, f.ref2024);
+      return f;
+    }
+    f.peminat_app = P ? peminatDemo(f) : null;
+    if (P && S.skor) { f.peluang = estimasi(f, S.skor, null); f.posisi_formasi = posisiFormasiDemo(f, S.skor.total); }
+    return f;
+  },
+  async instansi() {
+    return INS.filter((i) => i.id !== "kemensos").map((i) => { const f = SN.rows.filter((x) => x.event === CONFIG.EVENT_DEFAULT && x.instansi_id === i.id); const th = f[0] ? tahapanSnap(f[0]) : { link: null };
+      return { id: i.id, nama: i.nama, singkatan: i.singkat, formasi: f.length, kuota: f.reduce((a, x) => a + x.kuota, 0), jabatan: new Set(f.map((x) => x.jabatan)).size, link_pengumuman: th.link, syarat_ok: 0, syarat_total: 0, dokumen: th.link ? 1 : 0 }; }).sort((a, b) => b.kuota - a.kuota);
+  },
+  async rank() {
+    if (!SNAP) { const r = await gas("rank"); S.skor = r.skor; if (r.nickname) S.nickname = r.nickname;
+      if (r.pilihan) { const f = SN.rows.find((x) => x.id === r.pilihan.formasi_id); if (f) r.pilihan = { ...r.pilihan, jabatan: f.jabatan, lokasi: lokPendek(f.lokasi, f.instansi) }; }
+      return r; }
+    if (!S.skor) return { skor: null, statistik: statDemo() };
+    const t = S.skor.total, nas = posisiDemo(t), out = { skor: S.skor, nickname: S.nickname, statistik: statDemo(), nasional: nas, pilihan: S.pilihan };
+    if (S.pilihan) { const f = SN.rows.find((x) => x.id === S.pilihan.formasi_id); if (f) { out.formasi = posisiFormasiDemo(f, t); const n = SN.rows.filter((x) => x.event === f.event && x.instansi_id === f.instansi_id).reduce((a, x) => a + peminatDemo(x), 0); out.instansi = { peringkat: Math.max(1, Math.round(n * nas.peringkat / nas.dari)), dari: n + 1 }; } }
+    return out;
+  },
+  async papan(scope, id) {
+    if (!SNAP) return gas("papan", { scope, id });
+    const n = scope === "nasional" ? 50 : 20, step = scope === "nasional" ? 1 : scope === "instansi" ? 37 : 211, items = [];
+    for (let i = 0; i < n; i++) { const s = DEMO.scores[i * step] || DEMO.scores.at(-1), h = (i * 97 + step * 31) % 101 / 100;
+      const tkp = Math.max(166, Math.min(222, Math.round(s * 0.43 + (h - 0.5) * 24))), twk = Math.max(65, Math.min(145, Math.round((s - tkp) * (0.42 + h * 0.12)))), tiu = s - tkp - twk;
+      items.push({ nickname: DEMO.nicks[(i * 7 + step) % DEMO.nicks.length] + (i > 19 ? "_" + i : ""), total: s, twk, tiu, tkp, platform: DEMO.platforms[(i + step) % DEMO.platforms.length] }); }
+    if (S.skor && S.premium) { const idx = items.findIndex((x) => x.total < S.skor.total); if (idx >= 0) items.splice(idx, 0, { nickname: S.nickname || "kamu", ...S.skor, me: true }); }
+    return { scope, items: (S.premium ? items : items.slice(0, 10)).map((x, i) => ({ ...x, peringkat: i + 1 })), terbatas: !S.premium };
+  },
+  async upload(fd) {
+    if (!SNAP) { const file = fd.get("bukti"); return gas("skor", {}, { twk: +fd.get("twk"), tiu: +fd.get("tiu"), tkp: +fd.get("tkp"), nickname: fd.get("nickname") || undefined, bukti: await fileB64(file), mime: file.type || "image/jpeg" }); }
+    await new Promise((r) => setTimeout(r, 900));
+    const v = { twk: +fd.get("twk"), tiu: +fd.get("tiu"), tkp: +fd.get("tkp") };
+    if (!(v.twk <= 150 && v.tiu <= 175 && v.tkp <= 225)) { const e = new Error("Bukti belum bisa diterima."); e.data = { alasan: ["Nilai di luar rentang SKD (TWK 0–150, TIU 0–175, TKP 0–225)."] }; throw e; }
+    S.skor = { ...v, total: v.twk + v.tiu + v.tkp, platform: "Tempat tryout terbaca dari bukti (simulasi)", created_at: Date.now() / 1000 }; store.set("skorDemo", S.skor);
+    if (!S.nickname) { S.nickname = fd.get("nickname"); store.set("nick", S.nickname); }
+    return { ok: true, total: S.skor.total, platform: S.skor.platform };
+  },
+  async pilih(f) { if (!SNAP) await gas("pilihan", {}, { formasi_id: f.id, instansi_id: f.instansi_id }); S.pilihan = { formasi_id: f.id, instansi_id: f.instansi_id, jabatan: f.jabatan, lokasi: lokPendek(f.lokasi, f.instansi) }; store.set("pilihan", S.pilihan); },
+};
+// pengguna & skor contoh (mode snapshot): FIKTIF, hanya untuk mencoba fitur ranking
+const DEMO = (() => { let seed = 20261130; const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296); const scores = [];
+  for (let i = 0; i < 18502; i++) scores.push(Math.max(250, Math.min(520, Math.round(330 + 38 * normInv(rnd()))))); scores.sort((a, b) => b - a);
+  return { scores, nicks: ["pejuangNIP_88", "calonabdinegara", "si_tiu_150", "tkp_master", "rajin_to_tiap_hari", "anak_desa_jadi_asn", "ambis_kemenkeu", "rimbawan_muda", "fresh_grad_2025", "bismillah_nip", "hukum_22", "ngebut_twk", "statistisi_muda", "mbak_perawat", "lulus_skd_amin", "jalanpanjang", "bpk_or_bust", "senin_to_lagi", "kopi_dan_soal", "garuda_di_dada"], platforms: ["Tryout bimbel A", "Tryout bimbel B", "Aplikasi tryout C", "Tryout gratis D", "Tryout kampus E"] }; })();
+const peminatDemo = (f) => Math.max(1, Math.round(f.kuota * ASUMSI.rasioNasional * 0.01));
+function posisiDemo(t) { let lo = 0, hi = DEMO.scores.length; while (lo < hi) { const m = (lo + hi) >> 1; if (DEMO.scores[m] > t) lo = m + 1; else hi = m; } return { peringkat: lo + 1, dari: DEMO.scores.length + 1 }; }
+function posisiFormasiDemo(f, t) { const n = Math.max(3, peminatDemo(f)), above = Math.round(n * (1 - normCdf((t - 335) / 40))); return { peringkat: Math.min(n, above + 1), dari: n + 1 }; }
+function statDemo() { const b = {}; DEMO.scores.forEach((s) => { const k = Math.floor(s / 10) * 10; b[k] = (b[k] || 0) + 1; }); return { n: DEMO.scores.length, mean: Math.round(DEMO.scores.reduce((a, s) => a + s, 0) / DEMO.scores.length), sd: 38, histogram: Object.entries(b).map(([k, n]) => ({ b: +k, n })).sort((a, b) => a.b - b.b) }; }
+
+/* ================= plan ================= */
+async function checkPlan() {
+  if (SNAP) { S.premium = S.token === "demo-premium"; return; }
+  if (!S.token) { S.premium = false; return; }
+  try { const me = await gas("me"); S.premium = me.plan === "premium"; if (me.nickname) { S.nickname = me.nickname; store.set("nick", me.nickname); } } catch (e) { S.premium = false; }
+}
+function renderPlan() { $("#planChip").textContent = S.premium ? "Premium aktif" : "Gratis"; $("#planChip").className = "chip" + (S.premium ? " pro" : ""); $("#btnPremium").hidden = S.premium; }
+const lockNum = (v, fake) => (S.premium ? `<b>${v}</b>` : `<b class="lock" aria-label="Premium">${fake}</b>`);
+const skorSaya = () => (S.skor ? { twk: S.skor.twk, tiu: S.skor.tiu, tkp: S.skor.tkp } : null);
+
+/* ================= view: formasi ================= */
+function fillSelect(el, label, values) { const cur = el.value; el.innerHTML = `<option value="">${label}</option>` + values.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); if (values.some(([v]) => v === cur)) el.value = cur; }
+function profilSum() { const p = S.prof; if (!p.isi) return "belum diisi"; return [p.lahir ? usiaPada(p.lahir, CONFIG.ACUAN_USIA) + " th" : null, p.ipk ? "IPK " + ipkFmt(p.ipk) : null, p.akr || null, p.tinggi ? p.tinggi + " cm" : null].filter(Boolean).join(" · ") || "diisi"; }
+function renderEvTabs() { if (!$("#evTabs")) return;
+  const ev = (S.meta?.events || []).reduce((m, e) => { m[e.event] = (m[e.event] || 0) + e.formasi; return m; }, {});
+  const names = Object.keys(ev).sort((a, b) => (a === CONFIG.EVENT_DEFAULT ? -1 : b === CONFIG.EVENT_DEFAULT ? 1 : a.localeCompare(b)));
+  $("#evTabs").innerHTML = names.map((n) => `<button data-ev="${esc(n)}" aria-pressed="${n === S.event}">${esc(n.replace("Seleksi ", ""))} · ${num(ev[n])}</button>`).join("");
+}
+async function reloadFormasi() {
+  $("#grid").innerHTML = `<div class="empty">Memuat formasi…</div>`;
+  try { const d = await DATA.formasi(); S.list = d.items; S.total = d.total; S.kuota = d.kuota; } catch (e) { $("#grid").innerHTML = `<div class="empty err">${esc(e.message)}</div>`; return; }
+  S.shown = 60; renderFormasi();
+}
+function visible() {
+  const sk = skorSaya(), layak = $("#fLayak").checked, sort = $("#fSort").value;
+  let list = S.list.map((f) => ({ ...f, _p: S.premium && sk ? estimasi(f, sk, null) : null, _k: S.premium ? cekKelayakan(f, S.prof, null) : null }));
+  if (layak) list = list.filter((f) => !f._k || f._k.ok);
+  const by = { kuota: (a, b) => b.kuota - a.kuota, peluang: (a, b) => (b._p?.akhir ?? 0) - (a._p?.akhir ?? 0) || b.kuota - a.kuota, gaji: (a, b) => (b.gaji_max || 0) - (a.gaji_max || 0), usia: (a, b) => (b.usia_max || 0) - (a.usia_max || 0) };
+  return list.sort(by[sort] || by.kuota);
+}
+function renderSrc() {
+  const fmt = (t) => esc(new Date(t).toLocaleString("id-ID", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }));
+  const st = S.status, cek = st?.dicek ? ` Dicek ulang ke SSCASN tiap 30 menit, terakhir ${esc(ago(Date.parse(st.dicek) / 1000))}.` : "";
+  $("#srcNote").innerHTML = `Data formasi, persyaratan, dan jadwal: <b>sama persis dengan SSCASN</b>, versi terakhir berubah ${fmt(st?.berubah || SN.snapshot)} WIB.${cek}` + (SNAP ? " Pengguna, nilai, dan ranking di mode demo ini fiktif." : "");
+}
+function renderFormasi() {
+  $("#profilSum").textContent = profilSum();
+  const list = visible(), P = S.premium;
+  const gaji = list.map((f) => f.gaji_max).filter(Boolean), best = list.filter((f) => f._p).sort((a, b) => b._p.akhir - a._p.akhir)[0];
+  $("#strip").innerHTML = `<div><b>${num(list.length)}</b>formasi${S.jurusan ? " untuk " + esc(S.jurusan) : ""}</div><div><b>${num(list.reduce((a, f) => a + f.kuota, 0))}</b>total kebutuhan</div><div><b>${gaji.length ? jt(Math.min(...list.map((f) => f.gaji_min || f.gaji_max).filter(Boolean))) + "–" + jt(Math.max(...gaji)) : "–"}</b>estimasi gaji SSCASN</div><div>${lockNum(best ? pct(best._p.akhir) : S.skor ? "–" : "isi Nilaiku", "64%")}peluang terbaikmu</div>`;
+  renderSrc();
+  if (!list.length) { $("#grid").innerHTML = `<div class="empty">${S.jurusan ? `Tidak ada formasi untuk <b>${esc(S.jurusan)}</b> dengan filter ini di ${esc(S.event)}.<br><button class="btn sec" id="btnClearJur" style="margin-top:10px">Hapus filter jurusan</button>` : "Tidak ada formasi untuk filter ini. Coba longgarkan filternya atau tekan Reset."}</div>`; $("#btnMore").hidden = true; const c = $("#btnClearJur"); if (c) c.onclick = () => pickJurusan(""); return; }
+  $("#grid").innerHTML = list.slice(0, S.shown).map((f) => {
+    const ins = insOf(f.instansi);
+    return `<button class="card" data-id="${esc(f.id)}">
+      <div><h3>${esc(title(f.jabatan))}</h3><div class="ins">${esc(ins.singkat)} · ${esc(lokPendek(f.lokasi, f.instansi))}</div></div>
+      <div class="tags"><span class="tag">${esc(title(f.jenis_formasi))}</span><span class="tag">${esc(f.jenis_pengadaan)}</span>${f.butuh_str ? '<span class="tag warn">Wajib STR</span>' : ""}${S.pilihan?.formasi_id === f.id ? '<span class="tag">Pilihanku</span>' : ""}${f._k ? (f._k.ok ? '<span class="tag ok">Kamu memenuhi syarat</span>' : `<span class="tag bad">${esc(f._k.gagal[0].label)}</span>`) : ""}</div>
+      <div class="nums"><div><b>${num(f.kuota)}</b>kebutuhan</div><div><b>${f.usia_min || 18}–${f.usia_max || "–"}</b>usia</div><div><b>${f.gaji_max ? jt(f.gaji_max) : "–"}</b>gaji maks</div></div>
+      ${f._p ? `<div class="peluang"><span>Peluang lolos kamu</span><b>${f._p.lewatPG ? pct(f._p.akhir) : "Belum lewat PG"}</b></div>` : `<div class="peluang"><span>Peluang lolos kamu</span>${P ? "<span>Isi Nilaiku dulu</span>" : '<b class="lock">42%</b>'}</div>`}
+    </button>`;
+  }).join("");
+  $("#btnMore").hidden = list.length <= S.shown; $("#btnMore").textContent = `Tampilkan lebih banyak (${num(list.length - S.shown)} lagi)`;
+}
+
+/* ================= detail formasi ================= */
+function renderReq(list) {
+  return `<ol class="req">${list.map((p) => `<li>${safeHtml(p.nama)}<br>${p.jenis_formasi ? `<span class="badge">Wajib bagi pelamar formasi ${esc(p.jenis_formasi)}</span>` : p.mandatory ? `<span class="badge">Wajib</span>` : `<span class="badge s">Opsional</span>`}${p.catatan ? ` <span class="badge s">${esc(p.catatan)}</span>` : ""}</li>`).join("")}</ol>`;
+}
+function renderTahapan(t) {
+  const now = Date.now();
+  return `<ul class="tl">${t.filter((x) => x.nama).map((x) => { const a = new Date(String(x.mulai).replace(" ", "T") + "+07:00").getTime(), b = new Date(String(x.akhir).replace(" ", "T") + "+07:00").getTime(), cls = now >= a && now <= b ? "now" : now > b ? "done" : "";
+    return `<li class="${cls}"><span>${esc(x.nama)}${cls === "now" ? " <b>· sedang berlangsung</b>" : ""}${x.link ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">tautan</a>` : ""}</span><time>${esc(tgl(x.mulai))}${x.akhir && tgl(x.akhir) !== tgl(x.mulai) ? " – " + esc(tgl(x.akhir)) : ""}</time></li>`; }).join("")}</ul>`;
+}
+function renderSyaratTambahan(f) {
+  const st = f.syarat_tambahan, docs = (st?.dokumen || []).map((d) => d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.judul || "pengumuman")}</a>` : esc(d.judul)).join(" · ");
+  if (!S.premium) return `<div class="box">IPK minimal, akreditasi, syarat fisik, sertifikat, dan ketentuan khusus dari pengumuman resmi instansi tersedia di Premium.</div>`;
+  if (!st?.data) return `<div class="box warn"><b>${st?.status === "perlu_review" ? "Syarat tambahan sedang diverifikasi." : "Syarat tambahan dari pengumuman instansi belum dibaca."}</b> Syarat seperti IPK minimal, akreditasi, tinggi badan, dan sertifikat tidak ada di data SSCASN. Kami membacanya dari pengumuman resmi instansi dan baru menampilkannya setelah dicocokkan dengan data SSCASN. Sementara itu, buka langsung: ${docs || "pengumuman belum tersedia di jadwal SSCASN"}.</div>`;
+  const d = st.data, row = (l, v) => (v ? `<tr><td>${l}</td><td>${v}</td></tr>` : ""), tinggi = d.tinggi_min_pria || d.tinggi_min_wanita ? `Pria ${d.tinggi_min_pria || "–"} cm, wanita ${d.tinggi_min_wanita || "–"} cm` : null;
+  return `<div class="box ok" style="margin-bottom:8px"><b>${st.status === "cocok" ? "Konsisten dengan data SSCASN" : "Ditinjau manual"}.</b> Sumber: ${docs}${st.sumber?.[0]?.halaman ? `, hal. ${esc(st.sumber[0].halaman)}` : ""}.</div>
+    <table class="tbl">${row("IPK minimal", d.ipk_min ? ipkFmt(d.ipk_min) : null)}${row("Akreditasi prodi", esc(d.akreditasi_prodi))}${row("Akreditasi kampus", esc(d.akreditasi_pt))}${row("Jenis kelamin", esc(d.jenis_kelamin))}${row("Tinggi badan", tinggi)}${row("Buta warna", d.tidak_buta_warna ? "Tidak boleh buta warna" : null)}${row("Sertifikat", (d.sertifikat || []).map(esc).join("<br>"))}${row("Syarat khusus", (d.syarat_khusus || []).map(esc).join("<br>"))}${row("Dokumen tambahan", (d.dokumen_khusus || []).map(esc).join("<br>"))}</table>`;
+}
+async function openDetail(id) {
+  const panel = $("#detailPanel"); panel.innerHTML = `<p>Memuat detail…</p>`; openSheet("#detailSheet");
+  let f; try { f = await DATA.detail(id); } catch (e) { panel.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  const P = S.premium, ins = f.instansi_info || { nama: f.instansi }, jur = jurList(f.pendidikan), myJur = key(S.prof.jurusan || S.jurusan);
+  const kel = P ? cekKelayakan(f, S.prof, f.syarat_tambahan?.data) : null, pilihanIni = S.pilihan?.formasi_id === f.id;
+  const pel = f.peluang || (P && skorSaya() ? estimasi(f, skorSaya(), f.ref2024) : null), ep = estimasiPesaing(f, f.ref2024);
+  const t50 = P ? targetSkor(f, f.ref2024, 0.5) : null, t80 = P ? targetSkor(f, f.ref2024, 0.8) : null;
+  const pesaingTxt = ep.basis === "rasio2024" ? `estimasi dari rasio seleksi 2024 jabatan serupa (1:${ep.rasio})` : ep.basis === "rasio_nasional" ? `estimasi dari rasio nasional 1:${ep.rasio} (±3 juta pelamar untuk 154.052 formasi), karena SSCASN belum mempublikasikan jumlah pelamar per formasi` : "dari data SSCASN";
+  panel.innerHTML = `
+    <div class="phead"><h2 id="dTitle">${esc(title(f.jabatan))}</h2><button class="x" data-close aria-label="Tutup">×</button></div>
+    <p style="margin:6px 0 4px;color:var(--mute)">${esc(ins.nama || f.instansi)}</p>
+    <div class="tags"><span class="tag">${esc(f.event)}</span><span class="tag">${esc(f.jenis_pengadaan)}</span>${f.butuh_str ? '<span class="tag warn">Wajib STR</span>' : ""}</div>
+    <div class="sec kv"><div><b>${num(f.kuota)} orang</b>kebutuhan</div><div><b>${esc(f.jenis_formasi)}</b>jenis formasi</div><div><b>${f.usia_min || "–"}–${f.usia_max || "–"} tahun</b>rentang usia</div><div><b>${f.gaji_min ? (f.gaji_min === f.gaji_max ? rp(f.gaji_min) : jt(f.gaji_min) + "–" + jt(f.gaji_max)) : "–"}</b>estimasi gaji</div></div>
+    <div class="sec"><h4>Lokasi penempatan</h4><p style="margin:0">${esc(f.lokasi)}</p></div>
+    <div class="sec"><h4>Kualifikasi pendidikan <span class="tag">${jur.length} jurusan</span></h4><div class="chips">${jur.map((j) => `<span class="${myJur && key(j) === myJur ? "hit" : ""}">${esc(j)}</span>`).join("")}</div>${f.group_pendidikan ? `<p class="src">Jenjang: ${esc(f.group_pendidikan)}</p>` : ""}</div>
+    ${f.jobdesc ? `<div class="sec"><h4>Deskripsi pekerjaan</h4><p style="margin:0;white-space:pre-line">${esc(f.jobdesc)}</p></div>` : ""}
+    <div class="sec"><h4>Persyaratan administrasi <span class="tag">${num(f.persyaratan ? f.persyaratan.length : f.jumlah_persyaratan)} dokumen</span></h4>${P ? renderReq(f.persyaratan || []) : `<div class="box">Daftar lengkap ${num(f.jumlah_persyaratan)} dokumen yang wajib diunggah, persis seperti di SSCASN, tersedia di Premium. <button class="btn" data-pay style="margin-top:8px">Buka Premium · ${rp(CONFIG.HARGA)}</button></div>`}<p class="src">Sumber: SSCASN (data formasi resmi).</p></div>
+    <div class="sec row"><a class="btn" href="${esc(f.link_daftar || "https://daftar-sscasn.bkn.go.id/")}" target="_blank" rel="noopener">Daftar sekarang di SSCASN</a>${f.link_pengumuman ? `<a class="btn sec" href="${esc(f.link_pengumuman)}" target="_blank" rel="noopener">Pengumuman resmi ${esc(ins.singkatan || "instansi")}</a>` : ""}</div>
+    ${kel ? `<div class="sec"><h4>Kelayakan kamu</h4><div class="box ${kel.ok ? "ok" : "bad"}"><b>${kel.ok ? `Kamu memenuhi ${kel.items.length} dari ${kel.items.length} syarat yang bisa dicek` : `${kel.gagal.length} syarat belum terpenuhi`}</b><ul class="list">${kel.items.map((x) => `<li>${x.ok ? "Memenuhi" : "Belum memenuhi"}: ${esc(x.label)}${x.info ? ` <span style="color:var(--mute)">(${esc(x.info)})</span>` : ""}</li>`).join("")}</ul></div></div>` : P ? `<div class="sec"><button class="btn sec" data-profil>Isi profil kelayakan untuk cek otomatis</button></div>` : ""}
+    <div class="sec"><h4>Peluang lolos kamu</h4>
+      ${!P ? `<div class="big"><div><b class="lock">73%</b>masuk SKB</div><div><b class="lock">38%</b>lolos akhir</div></div><p><button class="btn" data-pay>Lihat peluangku · ${rp(CONFIG.HARGA)}</button></p>`
+        : !pel ? `<div class="box">Upload nilai tryout di <b>Nilaiku</b> untuk melihat peluang dan posisimu di formasi ini. <button class="btn sec" data-go="nilai" style="margin-top:8px">Buka Nilaiku</button></div>`
+        : pel.lewatPG ? `<div class="big"><div><b>${pct(pel.skb)}</b>masuk SKB<small>Ranking 3× kebutuhan dari ±${num(pel.pesaing)} pesaing</small></div><div><b>${pct(pel.akhir)}</b>lolos akhir<small>Masuk ${num(f.kuota)} besar</small></div></div>`
+        : `<div class="box bad">Nilai tryout terverifikasimu belum lewat ambang batas SKD (TWK ${ASUMSI.pg.twk}, TIU ${ASUMSI.pg.tiu}, TKP ${ASUMSI.pg.tkp}).</div>`}
+      ${P ? `<div class="kv" style="margin-top:10px"><div><b>±${num(ep.n)}</b>estimasi pesaing</div><div><b>${t50 ?? "–"}</b>skor untuk peluang 50%</div><div><b>${t80 ?? "–"}</b>skor untuk peluang 80%</div><div><b>${f.posisi_formasi ? `${num(f.posisi_formasi.peringkat)} / ${num(f.posisi_formasi.dari)}` : "–"}</b>posisimu di antara pengguna yang memilih formasi ini</div></div>
+        <details><summary>Cara hitungnya</summary><p>Jumlah pesaing: ${pesaingTxt}. ${f.ref2024 ? `Sebaran nilai pesaing dikalibrasi dengan nilai SKD terendah yang lolos ke SKB di seleksi 2024 (${f.ref2024.skd_min_lolos}).` : `Sebaran nilai pesaing diasumsikan rata-rata ${ASUMSI.meanPesaing} ±${ASUMSI.sdPesaing} sampai data hasil SKD 2024 dimasukkan.`} Nilai ujian aslimu bisa meleset ±${ASUMSI.sdTryout} dari tryout. Estimasi, bukan jaminan.</p></details>
+        <p class="row" style="margin-top:10px"><button class="save" data-pilih="${esc(f.id)}" aria-pressed="${pilihanIni}">${pilihanIni ? "Formasi pilihanku" : "Jadikan formasi pilihanku"}</button><span class="note" style="margin:0">Dipakai untuk ranking per formasi. Bisa diganti kapan saja.</span></p>` : ""}
+    </div>
+    <div class="sec"><h4>Syarat tambahan dari pengumuman ${esc(ins.singkatan || "instansi")}</h4>${renderSyaratTambahan(f)}</div>
+    <div class="sec"><h4>Jadwal seleksi ${esc(ins.singkatan || "")}</h4>${P ? (f.tahapan?.length ? renderTahapan(f.tahapan) + `<p class="src">Sumber: jadwal tahapan resmi di SSCASN.</p>` : `<p class="note">Jadwal instansi ini belum tersedia di SSCASN.</p>`) : `<div class="box">Jadwal lengkap dari pengumuman sampai pengisian DRH tersedia di Premium.</div>`}</div>
+    <div class="sec"><h4>Rincian penghasilan per bulan</h4>${P && f.gaji ? `<table class="tbl">${f.gaji.rows.map((r) => `<tr><td>${esc(r.label)}<br><span class="note">${esc(r.dasar)}</span></td><td class="n">${rp(r.nilai)}</td></tr>`).join("")}<tr><td><b>Perkiraan diterima</b></td><td class="n"><b>±${rp(f.gaji.total)}</b></td></tr></table><p class="note">${f.gaji.adaTukin ? "" : "Tunjangan kinerja belum dimasukkan karena angkanya belum diverifikasi dari peraturan instansi. "}Estimasi gaji resmi dari instansi di SSCASN: ${f.gaji_min ? (f.gaji_min === f.gaji_max ? rp(f.gaji_min) : rp(f.gaji_min) + " – " + rp(f.gaji_max)) : "–"}.</p>` : `<div class="box">Rincian gaji pokok golongan ${esc(golDariGroup(f.group_pendidikan))}, tunjangan, dan uang makan tersedia di Premium.</div>`}</div>
+    ${P ? `<div class="sec"><h4>Pembanding seleksi 2024</h4>${f.ref2024 ? `<div class="kv"><div><b>${num(f.ref2024.skd_min_lolos)}</b>nilai SKD terendah lolos ke SKB</div><div><b>${num(f.ref2024.kuota)}</b>kebutuhan 2024</div><div><b>${num(f.ref2024.peserta_skd)}</b>peserta SKD 2024</div><div><b>1:${Math.round(f.ref2024.peserta_skd / Math.max(1, f.ref2024.kuota))}</b>rasio 2024</div></div><p class="src">${esc(f.ref2024.instansi_2024)} · ${esc(f.ref2024.cakupan || "")} · ${esc(f.ref2024.sumber || "")}</p>` : `<p class="note">${SNAP ? "Data hasil SKD 2024 belum dimasukkan di mode snapshot." : "Jabatan ini belum ada datanya di seleksi 2024."}</p>`}</div>` : ""}`;
+}
+
+/* ================= view: instansi ================= */
+async function renderInstansi() {
+  let L; try { L = await DATA.instansi(); } catch (e) { $("#insGrid").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  const terbit = L.filter((i) => i.formasi);
+  $("#insStrip").innerHTML = `<div><b>${terbit.length} / ${L.length}</b>instansi sudah menerbitkan formasi</div><div><b>${num(L.reduce((a, i) => a + i.formasi, 0))}</b>formasi</div><div><b>${num(L.reduce((a, i) => a + i.kuota, 0))}</b>total kebutuhan</div>`;
+  $("#insNote").textContent = "Seleksi CASN Nasional 2026 (CPNS). Pengumuman formasi berlangsung 25 November – 9 Desember 2026, jadi instansi yang belum terbit akan muncul begitu formasinya tayang di SSCASN.";
+  $("#insGrid").innerHTML = L.map((i) => `<div class="card"><div><h3>${esc(i.nama)}</h3><div class="ins">${esc(i.singkatan || "")}</div></div>
+    ${i.formasi ? `<div class="nums"><div><b>${num(i.formasi)}</b>formasi</div><div><b>${num(i.kuota)}</b>kebutuhan</div><div><b>${num(i.jabatan)}</b>jabatan</div></div>` : `<div class="tags"><span class="tag warn">Formasi belum terbit di SSCASN</span></div>`}
+    <div class="row">${i.formasi ? `<button class="btn sec" data-ins="${esc(i.id)}">Lihat formasi</button>` : ""}${i.link_pengumuman ? `<a class="save" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(i.link_pengumuman)}" target="_blank" rel="noopener">Pengumuman resmi</a>` : ""}</div></div>`).join("");
+}
+
+/* ================= view: nilaiku ================= */
+async function renderNilai() {
+  const el = $("#vNilai");
+  if (!S.premium) { el.innerHTML = `<div class="hero2"><h2 style="margin:0 0 8px">Ranking nasional dari nilai tryout terverifikasi</h2><p>Upload screenshot hasil tryout SKD kamu. Sistem membaca nilainya otomatis, mencocokkan dengan yang kamu isi, lalu kamu langsung masuk peringkat nasional, per instansi, dan per formasi.</p><button class="btn" data-pay>Buka Premium · ${rp(CONFIG.HARGA)}</button></div>`; return; }
+  el.innerHTML = `<p class="note" style="margin-top:18px">Memuat…</p>`;
+  let r; try { r = await DATA.rank(); } catch (e) { el.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  const sk = r.skor, pg = ASUMSI.pg;
+  const form = `<div class="hero2"><h2 style="margin:0 0 6px">${sk ? "Perbarui nilai tryout" : "Upload nilai tryout kamu"}</h2>
+    <p class="note">Wajib screenshot hasil tryout yang memperlihatkan nilai TWK, TIU, TKP. Nilai yang kamu isi harus sama persis dengan yang tertera. Satu bukti hanya bisa dipakai sekali. Gambar tidak disimpan, hanya angka dan nama tempat tryout.</p>
+    <form id="skorForm" novalidate>${S.nickname ? `<p>Nama samaran: <b>${esc(S.nickname)}</b></p>` : `<label class="field">Nama samaran di papan ranking<input id="sNick" maxlength="20" placeholder="pejuangNIP_88" autocomplete="off"></label>`}
+      <div class="f2"><label class="field">TWK<input id="sTwk" type="number" inputmode="numeric" min="0" max="150" placeholder="0–150"></label><label class="field">TIU<input id="sTiu" type="number" inputmode="numeric" min="0" max="175" placeholder="0–175"></label><label class="field">TKP<input id="sTkp" type="number" inputmode="numeric" min="0" max="225" placeholder="0–225"></label></div>
+      <label class="drop" id="dropLbl">Pilih screenshot hasil tryout (PNG/JPG, maks 4 MB)<input id="sFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+      <p class="err" id="skorErr"></p><button class="btn block" type="submit" id="skorBtn">Verifikasi dan masuk ranking</button></form></div>`;
+  if (!sk) { el.innerHTML = form; return; }
+  const sub = [["TWK", sk.twk, pg.twk, 150], ["TIU", sk.tiu, pg.tiu, 175], ["TKP", sk.tkp, pg.tkp, 225]], lemah = sub.map(([n, v, p]) => ({ n, sel: v - p })).sort((a, b) => a.sel - b.sel)[0];
+  const stat = r.statistik || {}, persen = Math.max(1, Math.round((r.nasional.peringkat / r.nasional.dari) * 100));
+  const cand = S.list.map((f) => ({ f, p: estimasi(f, sk, null), k: cekKelayakan(f, S.prof, null) })).filter((x) => !x.k || x.k.ok);
+  const grp = (lo, hi) => cand.filter((x) => x.p.akhir >= lo && x.p.akhir < hi).sort((a, b) => b.p.akhir - a.p.akhir || b.f.kuota - a.f.kuota).slice(0, 4);
+  const rekRow = (x) => `<button data-id="${esc(x.f.id)}"><span>${esc(title(x.f.jabatan))}<br><span class="note">${esc(insOf(x.f.instansi).singkat)} · ${esc(lokPendek(x.f.lokasi, x.f.instansi))}</span></span><b>${pct(x.p.akhir)}</b></button>`;
+  const fpil = S.list.find((x) => x.id === S.pilihan?.formasi_id) || cand.sort((a, b) => b.p.akhir - a.p.akhir)[0]?.f;
+  const naik = fpil ? { f: fpil, a: estimasi(fpil, sk).akhir, b: estimasi(fpil, { ...sk, tkp: Math.min(225, sk.tkp + 10) }).akhir } : null;
+  el.innerHTML = `
+    <div class="hero2"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="note" style="margin:0">Peringkat nasional ${esc(r.nickname || S.nickname || "")}</div><div class="rankbig">${num(r.nasional.peringkat)}</div><div>dari ${num(r.nasional.dari)} pengguna terverifikasi · top ${persen}%</div></div>
+      <div style="text-align:right"><div style="font-size:40px;font-weight:800;letter-spacing:-.03em">${sk.total}</div><div class="note" style="margin:0">nilai SKD · ${esc(sk.platform || "")}</div></div></div>
+      <div class="sub3">${sub.map(([n, v, p, mx]) => { const sel = v - p, c = sel < 0 ? "var(--bad)" : sel < 10 ? "var(--warn)" : "var(--ok)"; return `<div><b>${v}</b>${n} · ${sel >= 0 ? "+" + sel : sel} dari ambang ${p}<div class="bar2"><span style="width:${Math.round((v / mx) * 100)}%;background:${c}"></span></div></div>`; }).join("")}</div></div>
+    <div class="cols2"><div class="card"><h3>Posisi kamu</h3><table class="tbl rank"><tr><td>Nasional</td><td class="n">${num(r.nasional.peringkat)} / ${num(r.nasional.dari)}</td></tr><tr><td>Instansi pilihan</td><td class="n">${r.instansi ? `${num(r.instansi.peringkat)} / ${num(r.instansi.dari)}` : "Pilih formasi dulu"}</td></tr><tr><td>Formasi pilihan</td><td class="n">${r.formasi ? `${num(r.formasi.peringkat)} / ${num(r.formasi.dari)}` : "Pilih formasi dulu"}</td></tr></table>
+      ${S.pilihan ? `<p class="note">Formasi pilihan: ${esc(title(S.pilihan.jabatan || ""))} · ${esc(S.pilihan.lokasi || "")}</p>` : `<p class="note">Buka detail formasi lalu tekan "Jadikan formasi pilihanku".</p>`}</div>
+      <div class="card"><h3>Sebaran nilai pengguna</h3><div class="fig"><svg id="hist" role="img" aria-label="Sebaran nilai SKD pengguna"></svg></div><p class="note">Rata-rata ${stat.mean ?? "–"} · ${num(stat.n)} pengguna terverifikasi. Garis koral = nilaimu.</p></div></div>
+    <div class="card" style="margin-top:12px"><h3>Saran belajar</h3><p>${lemah.sel < 0 ? `<b>${lemah.n}</b> kamu masih ${-lemah.sel} poin di bawah ambang batas. Ini prioritas pertama, karena satu subtes di bawah ambang batas langsung gugur berapa pun totalnya.` : lemah.sel < 10 ? `<b>${lemah.n}</b> kamu cuma ${lemah.sel} poin di atas ambang batas. Satu-dua soal meleset saat ujian bisa membuatmu gugur. Amankan dulu subtes ini.` : "Semua subtes sudah aman di atas ambang batas. Sekarang fokus menaikkan total."}${naik ? ` Kalau total naik 10 poin, peluang lolos di ${esc(title(naik.f.jabatan))} (${esc(lokPendek(naik.f.lokasi, naik.f.instansi))}) berubah dari <b>${pct(naik.a)}</b> ke <b>${pct(naik.b)}</b>.` : ""}</p></div>
+    <div class="card rek" style="margin-top:12px"><h3>Formasi terbaik untuk nilaimu${S.jurusan ? " · " + esc(S.jurusan) : ""}</h3>${cand.length ? `<div class="cols2"><div><h5><span class="tag ok">Aman</span> peluang 70% ke atas</h5>${grp(0.7, 2).map(rekRow).join("") || '<p class="note">Belum ada.</p>'}</div><div><h5><span class="tag warn">Realistis</span> 35–70%</h5>${grp(0.35, 0.7).map(rekRow).join("") || '<p class="note">Belum ada.</p>'}</div><div><h5><span class="tag bad">Ambisius</span> di bawah 35%</h5>${grp(0, 0.35).map(rekRow).join("") || '<p class="note">Belum ada.</p>'}</div></div><p class="note">Dari formasi yang sedang kamu filter dan syaratnya kamu penuhi. Di CPNS kamu hanya boleh memilih satu formasi.</p>` : `<p class="note">Pilih jurusan kamu di tab Formasi dulu.</p>`}</div>${form}`;
+  const svg = $("#hist"), draw = () => { const W = svg.clientWidth, H = svg.clientHeight; if (!W || !stat.histogram?.length) return; const hs = stat.histogram, mx = Math.max(...hs.map((h) => h.n)), x0 = hs[0].b, x1 = hs.at(-1).b + 10, X = (v) => 8 + ((v - x0) / (x1 - x0)) * (W - 16), bw = Math.max(1, X(x0 + 10) - X(x0) - 1);
+    svg.innerHTML = hs.map((h) => `<rect x="${X(h.b)}" y="${H - 20 - (h.n / mx) * (H - 40)}" width="${bw}" height="${(h.n / mx) * (H - 40)}" fill="var(--teal2)" opacity=".55"/>`).join("") + `<line x1="${X(sk.total)}" x2="${X(sk.total)}" y1="8" y2="${H - 20}" stroke="var(--coral)" stroke-width="3"/><text x="${Math.min(W - 4, X(sk.total) + 6)}" y="18" font-size="13" font-weight="700" fill="var(--coral)" text-anchor="${X(sk.total) > W - 60 ? "end" : "start"}">${sk.total}</text><text x="8" y="${H - 4}" font-size="12" fill="var(--mute)">${x0}</text><text x="${W - 8}" y="${H - 4}" font-size="12" fill="var(--mute)" text-anchor="end">${x1}</text>`; };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+
+/* ================= view: ranking ================= */
+async function renderRanking() {
+  const el = $("#vRanking"), sc = S.papanScope, insPil = S.pilihan?.instansi_id, fPil = S.pilihan?.formasi_id;
+  el.innerHTML = `<div class="hero2" style="margin-bottom:8px"><h2 style="margin:0">Papan ranking nilai tryout terverifikasi</h2><p class="note" style="margin:6px 0 0">Hanya nilai yang lolos verifikasi bukti. Urutan mengikuti aturan SKD: total, lalu TKP, TIU, TWK.</p>
+    <div class="seg" role="group" aria-label="Cakupan"><button data-scope="nasional" aria-pressed="${sc === "nasional"}">Nasional</button><button data-scope="instansi" aria-pressed="${sc === "instansi"}">Instansi pilihanku</button><button data-scope="formasi" aria-pressed="${sc === "formasi"}">Formasi pilihanku</button></div></div><div id="papan"><p class="note">Memuat…</p></div>`;
+  if (sc !== "nasional" && !(sc === "instansi" ? insPil : fPil)) { $("#papan").innerHTML = `<div class="box">Pilih formasi dulu: buka detail formasi lalu tekan "Jadikan formasi pilihanku".</div>`; return; }
+  let d; try { d = await DATA.papan(sc, sc === "instansi" ? insPil : sc === "formasi" ? fPil : null); } catch (e) { $("#papan").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  $("#papan").innerHTML = `<div class="card" style="padding:8px 12px"><div class="scroll"><table class="tbl rank"><thead><tr><th>#</th><th>Nama samaran</th><th class="n">Total</th><th class="n">TWK</th><th class="n">TIU</th><th class="n">TKP</th><th>Tempat tryout</th></tr></thead><tbody>
+    ${d.items.map((x) => `<tr class="${x.me || x.nickname === S.nickname ? "me" : ""}"><td>${x.peringkat}</td><td>${esc(x.nickname)}</td><td class="n"><b>${x.total}</b></td><td class="n">${x.twk}</td><td class="n">${x.tiu}</td><td class="n">${x.tkp}</td><td>${esc(x.platform || "")}</td></tr>`).join("") || '<tr><td colspan="7">Belum ada nilai terverifikasi.</td></tr>'}</tbody></table></div></div>
+    ${d.terbatas ? `<div class="box" style="margin-top:12px">Kamu melihat 10 besar. Buka Premium untuk melihat 50 besar, peringkatmu sendiri, dan masuk papan ranking. <button class="btn" data-pay style="margin-top:8px">Buka Premium</button></div>` : ""}${SNAP ? `<p class="note">Nama samaran, nilai, dan tempat tryout di mode snapshot fiktif.</p>` : ""}`;
+}
+
+/* ================= pembayaran & profil ================= */
+function payView() {
+  const o = S.order, panel = $("#payPanel");
+  if (o && o.status === "pending") {
+    const bank = o.bank || {}, waTxt = encodeURIComponent(`Halo, saya sudah transfer ${rp(o.amount)} untuk Premium RadarFormasi. Order ${o.order_id}`);
+    panel.innerHTML = `<div class="phead"><h2 id="pTitle">Transfer untuk aktifkan Premium</h2><button class="x" data-close aria-label="Tutup">×</button></div>
+      <div class="pay"><div style="font-size:14px;color:var(--mute)">Transfer persis nominal ini (3 digit terakhir = kode unik kamu)</div><div class="row" style="justify-content:space-between"><span class="amt">${rp(o.amount)}</span><button class="copy" data-copy="${o.amount}">Salin</button></div>
+        <div style="margin-top:10px;font-size:15px">${esc(bank.name || "Bank")} · <b>${esc(bank.account || "nomor rekening")}</b> <button class="copy" data-copy="${esc(bank.account || "")}">Salin</button><br>a.n. ${esc(bank.holder || "pemilik rekening")}</div></div>
+      <p style="font-size:14px">Kode order: <b>${esc(o.order_id)}</b>. Simpan kode ini untuk memulihkan akses kalau ganti HP.</p><p style="font-size:14px;color:var(--mute)">Setelah transfer, tekan tombol di bawah. Premium aktif otomatis begitu pembayaran dicek (biasanya kurang dari 1 jam di jam aktif).</p>
+      <div class="row"><button class="btn" id="btnPaid">Saya sudah transfer</button>${o.admin_wa ? `<a class="btn sec" href="https://wa.me/${esc(o.admin_wa)}?text=${waTxt}" target="_blank" rel="noopener">Konfirmasi via WA</a>` : ""}${SNAP ? `<button class="save" id="btnSim">Simulasikan disetujui (demo)</button>` : ""}</div>
+      <p class="err" id="payMsg"></p><p><button class="save" id="btnCancel">Batalkan dan buat order baru</button></p>`;
+    return;
+  }
+  panel.innerHTML = `<div class="phead"><h2 id="pTitle">Premium RadarFormasi</h2><button class="x" data-close aria-label="Tutup">×</button></div>
+    <div class="price">${rp(CONFIG.HARGA)} <small>sekali bayar, aktif sampai pengumuman hasil SKD</small></div>
+    <ul class="ben"><li>Persyaratan administrasi lengkap per formasi, persis seperti di SSCASN</li><li>Syarat tambahan dari pengumuman resmi instansi (IPK, akreditasi, fisik, sertifikat) dengan tautan sumber</li><li>Cek kelayakan otomatis: jurusan, usia, IPK, akreditasi, tinggi badan</li><li>Jadwal seleksi resmi per instansi, dari pengumuman sampai DRH</li><li>Peluang lolos per formasi dan skor target 50% / 80%</li><li>Ranking nasional, per instansi, dan per formasi dari nilai tryout terverifikasi</li></ul>
+    <form id="orderForm" novalidate><label class="field">Email<input id="oEmail" type="email" inputmode="email" placeholder="nama@gmail.com"></label><label class="field">Nomor WhatsApp<input id="oWa" type="tel" inputmode="tel" placeholder="0812 3456 7890"></label><p class="err" id="orderErr"></p><button class="btn block" type="submit">Lanjut ke pembayaran</button></form>
+    <p class="note" style="margin-top:10px">Pembayaran via transfer bank. Kami tidak meminta NIK atau akun SSCASN kamu.</p>`;
+}
+let poll = null;
+function startPoll() { clearInterval(poll); if (SNAP || !S.order) return; poll = setInterval(async () => { try { const d = await gas("status", { order_id: S.order.order_id }); if (d.status === "paid") activate(d.token); else if (d.status === "rejected" || d.status === "expired") { clearInterval(poll); const m = $("#payMsg"); if (m) m.textContent = d.status === "expired" ? "Order kedaluwarsa. Buat order baru ya." : "Pembayaran belum kami temukan. Hubungi admin via WA."; } } catch (e) {} }, 15000); }
+async function activate(token) { clearInterval(poll); S.token = token; store.set("token", token); S.order = null; store.set("order", null); await checkPlan(); closeSheets(); if (!SNAP) await reloadFormasi(); renderView(); toast("Premium aktif. Selamat berburu formasi!"); }
+function profilView() {
+  const p = S.prof;
+  $("#payPanel").innerHTML = `<div class="phead"><h2 id="pTitle">Profil kelayakan</h2><button class="x" data-close aria-label="Tutup">×</button></div><p class="note">Dipakai untuk menandai formasi yang syaratnya kamu penuhi. Tersimpan di perangkat ini saja.</p>
+    <form id="profForm" novalidate><p>Jurusan: <b>${esc(S.jurusan || "pilih di kolom pencarian Formasi")}</b></p><div class="f2">
+      <label class="field">Tanggal lahir<input id="pLahir" type="date" value="${esc(p.lahir ?? "")}"></label><label class="field">IPK<input id="pIpk" type="number" step="0.01" min="0" max="4" value="${esc(p.ipk ?? "")}" placeholder="3,25"></label>
+      <label class="field">Akreditasi prodi<select id="pAkr"><option value="">Pilih</option>${["Unggul / A", "Baik Sekali / B", "Baik / C"].map((v) => `<option ${p.akr === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label class="field">Jenis kelamin<select id="pJk"><option value="L" ${p.jk !== "P" ? "selected" : ""}>Laki-laki</option><option value="P" ${p.jk === "P" ? "selected" : ""}>Perempuan</option></select></label>
+      <label class="field">Tinggi badan (cm)<input id="pTinggi" type="number" min="120" max="220" value="${esc(p.tinggi ?? "")}"></label><label class="field">Buta warna<select id="pBw"><option value="tidak" ${p.butaWarna !== "ya" ? "selected" : ""}>Tidak</option><option value="ya" ${p.butaWarna === "ya" ? "selected" : ""}>Ya</option></select></label>
+      <label class="field">Skor TOEFL (opsional)<input id="pToefl" type="number" min="0" max="677" value="${esc(p.toefl ?? "")}"></label></div><button class="btn block" type="submit">Simpan profil</button></form>`;
+  openSheet("#paySheet");
+}
+function restoreView() { $("#payPanel").innerHTML = `<div class="phead"><h2 id="pTitle">Pulihkan akses Premium</h2><button class="x" data-close aria-label="Tutup">×</button></div><p class="note">Pakai email dan kode order saat kamu membeli.</p><form id="restoreForm" novalidate><label class="field">Email<input id="rEmail" type="email" placeholder="nama@gmail.com"></label><label class="field">Kode order<input id="rOrder" placeholder="RFXXXXXXX"></label><p class="err" id="restoreErr"></p><button class="btn block" type="submit">Pulihkan</button></form>`; openSheet("#paySheet"); }
+
+/* ================= navigasi & events ================= */
+function renderView() {
+  renderPlan();
+  document.querySelectorAll(".nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === S.view)));
+  $("#heroFormasi").hidden = S.view !== "formasi";
+  ["formasi", "instansi", "nilai", "ranking"].forEach((v) => ($("#v" + v[0].toUpperCase() + v.slice(1)).hidden = S.view !== v));
+  ({ formasi: renderFormasi, instansi: renderInstansi, nilai: renderNilai, ranking: renderRanking })[S.view]();
+}
+function go(view) { S.view = view; try { history.replaceState(null, "", "#" + view); } catch (e) {} renderView(); window.scrollTo({ top: 0 }); }
+let lastFocus = null;
+function openSheet(sel) { lastFocus = document.activeElement; document.querySelectorAll(".sheet").forEach((s) => s.classList.remove("open")); $(sel).classList.add("open"); $(sel).querySelector(".panel").scrollTop = 0; document.body.style.overflow = "hidden"; setTimeout(() => $(sel).querySelector("button,input,a")?.focus(), 30); }
+function closeSheets() { document.querySelectorAll(".sheet").forEach((s) => s.classList.remove("open")); document.body.style.overflow = ""; lastFocus?.focus?.(); }
+function toast(t) { document.querySelectorAll(".toast").forEach((x) => x.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = t; d.setAttribute("role", "status"); d.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:12px 18px;border-radius:12px;z-index:40;font-weight:700;max-width:90vw"; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+function openPay() { payView(); openSheet("#paySheet"); if (S.order?.status === "pending") startPoll(); }
+async function refreshJabatan() { const j = await DATA.jabatan().catch(() => []); fillSelect($("#fJab"), "Semua jabatan", j.map((x) => [x.jabatan, `${title(x.jabatan)} (${x.formasi})`])); }
+
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheets(); });
+document.querySelectorAll(".sheet").forEach((s) => s.addEventListener("click", (e) => { if (e.target === s) closeSheets(); }));
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-close],[data-pay],[data-copy],[data-id],[data-ins],[data-go],[data-pilih],[data-profil],[data-scope],[data-view],[data-ev],#btnPaid,#btnSim,#btnCancel");
+  if (!t) return;
+  if (t.matches("[data-close]")) closeSheets();
+  else if (t.matches("[data-pay]")) { closeSheets(); openPay(); }
+  else if (t.matches("[data-view]")) go(t.dataset.view);
+  else if (t.matches("[data-go]")) { closeSheets(); go(t.dataset.go); }
+  else if (t.matches("[data-id]")) openDetail(t.dataset.id);
+  else if (t.matches("[data-ev]")) { S.event = t.dataset.ev; store.set("event", S.event); $("#fJab").value = ""; renderEvTabs(); await refreshJabatan(); reloadFormasi(); }
+  else if (t.matches("[data-ins]")) { S.event = CONFIG.EVENT_DEFAULT; renderEvTabs(); $("#fIns").value = t.dataset.ins; $("#fJab").value = ""; await refreshJabatan(); go("formasi"); reloadFormasi(); }
+  else if (t.matches("[data-profil]")) profilView();
+  else if (t.matches("[data-scope]")) { S.papanScope = t.dataset.scope; renderRanking(); }
+  else if (t.matches("[data-pilih]")) { const f = S.list.find((x) => x.id === t.dataset.pilih) || (SN && SN.rows.find((x) => x.id === t.dataset.pilih)) || (await DATA.detail(t.dataset.pilih)); try { await DATA.pilih(f); t.setAttribute("aria-pressed", "true"); t.textContent = "Formasi pilihanku"; toast("Formasi pilihan disimpan"); renderFormasi(); } catch (x) { toast(x.message); } }
+  else if (t.matches("[data-copy]")) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Tersalin"; } catch (err) { t.textContent = "Salin manual"; } }
+  else if (t.id === "btnPaid") { $("#payMsg").textContent = "Siap, kami cek mutasinya. Halaman ini terbuka otomatis begitu pembayaran dikonfirmasi."; $("#payMsg").style.color = "var(--ok)"; startPoll(); }
+  else if (t.id === "btnSim") activate("demo-premium");
+  else if (t.id === "btnCancel") { S.order = null; store.set("order", null); payView(); }
+});
+document.addEventListener("change", (e) => { if (e.target.id === "sFile") { const f = e.target.files[0], l = $("#dropLbl"); if (f) { l.classList.add("has"); l.firstChild.textContent = "Terpilih: " + f.name + " "; } } });
+document.addEventListener("submit", async (e) => {
+  e.preventDefault(); const id = e.target.id;
+  if (id === "searchForm") { const first = $("#suggList li[data-j]"); if (first) pickJurusan(first.dataset.j); else if (!$("#q").value.trim()) pickJurusan(""); }
+  if (id === "orderForm") { const email = $("#oEmail").value.trim(), wa = $("#oWa").value.trim(), err = $("#orderErr");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Masukkan email yang valid."; return; } if (wa.replace(/\D/g, "").length < 10) { err.textContent = "Masukkan nomor WhatsApp yang valid."; return; } err.textContent = "";
+    try { const o = SNAP ? { order_id: "RFDEMO" + Math.floor(Math.random() * 1e4), amount: CONFIG.HARGA + 1 + Math.floor(Math.random() * 499), bank: { name: "Bank", account: "nomor rekening kamu", holder: "nama kamu" }, admin_wa: null } : await gas("order", {}, { email, wa }); S.order = { ...o, status: "pending" }; store.set("order", S.order); payView(); startPoll(); } catch (x) { err.textContent = x.message; } }
+  if (id === "restoreForm") { const err = $("#restoreErr"); if (SNAP) { err.textContent = "Di mode snapshot, pemulihan tidak tersedia."; return; } try { const d = await gas("restore", {}, { email: $("#rEmail").value.trim(), order_id: $("#rOrder").value.trim() }); activate(d.token); } catch (x) { err.textContent = "Email atau kode order tidak cocok."; } }
+  if (id === "profForm") { S.prof = { isi: true, lahir: $("#pLahir").value || null, ipk: $("#pIpk").value || null, akr: $("#pAkr").value || null, jk: $("#pJk").value, tinggi: $("#pTinggi").value || null, butaWarna: $("#pBw").value, toefl: $("#pToefl").value || null }; store.set("prof", S.prof); closeSheets(); renderView(); toast("Profil kelayakan disimpan"); }
+  if (id === "skorForm") { const err = $("#skorErr"), btn = $("#skorBtn"), v = { twk: $("#sTwk").value, tiu: $("#sTiu").value, tkp: $("#sTkp").value }, file = $("#sFile").files[0], nick = $("#sNick")?.value.trim();
+    if (!S.nickname && !/^[A-Za-z0-9_]{3,20}$/.test(nick || "")) { err.textContent = "Nama samaran 3–20 karakter: huruf, angka, garis bawah."; return; }
+    if ([v.twk, v.tiu, v.tkp].some((x) => x === "")) { err.textContent = "Isi ketiga nilai subtes."; return; } if (!file) { err.textContent = "Pilih screenshot hasil tryout."; return; } if (file.size > 4 * 1024 * 1024) { err.textContent = "Ukuran gambar maksimal 4 MB."; return; }
+    const fd = new FormData(); fd.set("twk", v.twk); fd.set("tiu", v.tiu); fd.set("tkp", v.tkp); if (nick) fd.set("nickname", nick); fd.set("bukti", file); err.textContent = ""; btn.disabled = true; btn.textContent = "Membaca bukti…";
+    try { const r = await DATA.upload(fd); if (!SNAP) await checkPlan(); toast(`Terverifikasi: ${r.total}${r.platform ? " · " + r.platform : ""}`); renderNilai(); } catch (x) { err.innerHTML = esc(x.message) + (x.data?.alasan ? "<ul class='list'>" + x.data.alasan.map((a) => `<li>${esc(a)}</li>`).join("") + "</ul>" : ""); btn.disabled = false; btn.textContent = "Verifikasi dan masuk ranking"; } }
+});
+$("#btnPremium").onclick = openPay; $("#btnRestore").onclick = restoreView; $("#btnProfil").onclick = profilView;
+$("#btnMore").onclick = () => { S.shown += 60; renderFormasi(); };
+$("#btnReset").onclick = async () => { $("#fJab").value = ""; $("#fLok").value = ""; $("#fJenis").value = ""; $("#fIns").value = ""; $("#fLayak").checked = false; pickJurusan(""); await refreshJabatan(); };
+["#fSort", "#fLayak"].forEach((s) => $(s).addEventListener("change", renderFormasi));
+["#fJab", "#fJenis"].forEach((s) => $(s).addEventListener("change", reloadFormasi));
+$("#fIns").addEventListener("change", async () => { $("#fJab").value = ""; await refreshJabatan(); reloadFormasi(); });
+let lokT = null; $("#fLok").addEventListener("input", () => { clearTimeout(lokT); lokT = setTimeout(reloadFormasi, 300); });
+
+/* autocomplete jurusan (kualifikasi pendidikan persis seperti di SSCASN) */
+let sTimer = null, sIdx = -1;
+function pickJurusan(j) { S.jurusan = j; S.prof.jurusan = j; store.set("jurusan", j); $("#q").value = j; $("#suggList").hidden = true; reloadFormasi(); }
+$("#q").addEventListener("input", () => { clearTimeout(sTimer); const q = $("#q").value.trim(); if (q.length < 2) { $("#suggList").hidden = true; return; }
+  sTimer = setTimeout(async () => { const res = await DATA.jurusan(q).catch(() => []); sIdx = -1; $("#suggList").innerHTML = res.length ? res.map((p) => `<li role="option" data-j="${esc(p.jurusan)}">${esc(p.jurusan)} <span class="note">· ${num(p.n)} formasi</span></li>`).join("") : `<li aria-disabled="true">Jurusan tidak ditemukan di seleksi ini</li>`; $("#suggList").hidden = false; }, 200); });
+$("#q").addEventListener("keydown", (e) => { const items = [...document.querySelectorAll("#suggList li[data-j]")]; if (!items.length || $("#suggList").hidden) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((li, i) => li.classList.toggle("on", i === sIdx)); }
+  if (e.key === "Enter" && sIdx >= 0) { e.preventDefault(); pickJurusan(items[sIdx].dataset.j); } });
+$("#suggList").addEventListener("click", (e) => { const li = e.target.closest("li[data-j]"); if (li) pickJurusan(li.dataset.j); });
+document.addEventListener("click", (e) => { if (!e.target.closest(".sugg")) $("#suggList").hidden = true; });
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (["formasi", "instansi", "nilai", "ranking"].includes(v) && v !== S.view) { S.view = v; renderView(); } });
+
+/* start */
+(async () => {
+  try { SN = await loadSnapshot(); } catch (e) { $("#grid").innerHTML = `<div class="empty err">Data formasi gagal dimuat. Muat ulang halaman.</div>`; return; }
+  await checkPlan();
+  S.meta = await DATA.meta().catch(() => ({ events: [] }));
+  if (!S.meta.events.some((e) => e.event === S.event)) S.event = CONFIG.EVENT_DEFAULT;
+  $("#syncInfo").textContent = "Data SSCASN " + new Date(SN.snapshot).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  fetch(CONFIG.STATUS_URL, { cache: "no-cache" }).then((r) => r.json()).then((st) => { S.status = st; if (st.dicek) $("#syncInfo").textContent = "SSCASN dicek " + ago(Date.parse(st.dicek) / 1000); if ($("#srcNote")) renderSrc(); }).catch(() => {});
+  renderEvTabs();
+  fillSelect($("#fIns"), "Semua instansi", INS.map((i) => [i.id, i.singkat]));
+  fillSelect($("#fJenis"), "Semua jenis formasi", ["UMUM", "PUTRA/PUTRI PAPUA", "PENYANDANG DISABILITAS", "LULUSAN TERBAIK"].map((v) => [v, title(v)]));
+  await refreshJabatan();
+  if (S.jurusan) $("#q").value = S.jurusan;
+  const h = location.hash.slice(1); if (["formasi", "instansi", "nilai", "ranking"].includes(h)) S.view = h;
+  renderPlan(); await reloadFormasi(); renderView();
+  if (S.order?.status === "pending") startPoll();
+})();
+}
+</script>
+</body>
+</html>
