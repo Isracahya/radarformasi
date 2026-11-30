@@ -213,7 +213,7 @@ ol.req{margin:0;padding-left:22px}ol.req li{margin:0 0 12px;font-size:14px;line-
 /* ================= KONFIGURASI =================
    Data formasi selalu dari sscasn.json, yang diperbarui GitHub Actions tiap 30 menit dari SSCASN.
    GAS_URL = URL Web App Apps Script (diakhiri /exec). Kosong = mode demo: pembayaran, nilai, dan ranking disimulasikan. */
-const CONFIG = { GAS_URL: "https://script.google.com/macros/s/AKfycbz86J4XdH7w45uAnxDI3tcJZo0jV-BJasXXOqLl-bZ743e9LLloJ651-_tU4J3KZIyX/exec", DATA_URL: ...
+const CONFIG = { GAS_URL: "https://script.google.com/macros/s/AKfycbz86J4XdH7w45uAnxDI3tcJZo0jV-BJasXXOqLl-bZ743e9LLloJ651-_tU4J3KZIyX/exec", DATA_URL: "sscasn.json", STATUS_URL: "status.json", HARGA: 29000, ACUAN_USIA: "2026-12-21", EVENT_DEFAULT: "Seleksi CASN Nasional 2026" };
 const SNAP = !CONFIG.GAS_URL; // true = mode demo (tanpa backend)
 
 /* ================= util ================= */
