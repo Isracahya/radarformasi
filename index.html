@@ -590,8 +590,10 @@ function payView() {
     panel.innerHTML = `<div class="phead"><h2 id="pTitle">Transfer untuk aktifkan Premium</h2><button class="x" data-close aria-label="Tutup">×</button></div>
       <div class="pay"><div style="font-size:14px;color:var(--mute)">Transfer persis nominal ini (3 digit terakhir = kode unik kamu)</div><div class="row" style="justify-content:space-between"><span class="amt">${rp(o.amount)}</span><button class="copy" data-copy="${o.amount}">Salin</button></div>
         <div style="margin-top:10px;font-size:15px">${esc(bank.name || "Bank")} · <b>${esc(bank.account || "nomor rekening")}</b> <button class="copy" data-copy="${esc(bank.account || "")}">Salin</button><br>a.n. ${esc(bank.holder || "pemilik rekening")}</div></div>
-      <p style="font-size:14px">Kode order: <b>${esc(o.order_id)}</b>. Simpan kode ini untuk memulihkan akses kalau ganti HP.</p><p style="font-size:14px;color:var(--mute)">Setelah transfer, tekan tombol di bawah. Premium aktif otomatis begitu pembayaran dicek (biasanya kurang dari 1 jam di jam aktif).</p>
-      <div class="row"><button class="btn" id="btnPaid">Saya sudah transfer</button>${o.admin_wa ? `<a class="btn sec" href="https://wa.me/${esc(o.admin_wa)}?text=${waTxt}" target="_blank" rel="noopener">Konfirmasi via WA</a>` : ""}${SNAP ? `<button class="save" id="btnSim">Simulasikan disetujui (demo)</button>` : ""}</div>
+      <p style="font-size:14px">Kode order: <b>${esc(o.order_id)}</b>. Simpan kode ini untuk memulihkan akses kalau ganti HP.</p><p style="font-size:14px;color:var(--mute)">Setelah transfer, upload screenshot bukti transfernya supaya lebih cepat dicek. Premium aktif otomatis begitu pembayaran masuk ke rekening (biasanya kurang dari 1 jam di jam aktif).</p>
+      <label class="drop" id="trfLbl">Pilih screenshot bukti transfer (PNG/JPG, maks 4 MB)<input id="trfFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+      <p class="err" id="trfMsg" role="status"></p>
+      <div class="row"><button class="btn" id="btnPaid">Kirim bukti / Saya sudah transfer</button>${o.admin_wa ? `<a class="btn sec" href="https://wa.me/${esc(o.admin_wa)}?text=${waTxt}" target="_blank" rel="noopener">Konfirmasi via WA</a>` : ""}${SNAP ? `<button class="save" id="btnSim">Simulasikan disetujui (demo)</button>` : ""}</div>
       <p class="err" id="payMsg"></p><p><button class="save" id="btnCancel">Batalkan dan buat order baru</button></p>`;
     return;
   }
@@ -649,11 +651,23 @@ document.addEventListener("click", async (e) => {
   else if (t.matches("[data-scope]")) { S.papanScope = t.dataset.scope; renderRanking(); }
   else if (t.matches("[data-pilih]")) { const f = S.list.find((x) => x.id === t.dataset.pilih) || (SN && SN.rows.find((x) => x.id === t.dataset.pilih)) || (await DATA.detail(t.dataset.pilih)); try { await DATA.pilih(f); t.setAttribute("aria-pressed", "true"); t.textContent = "Formasi pilihanku"; toast("Formasi pilihan disimpan"); renderFormasi(); } catch (x) { toast(x.message); } }
   else if (t.matches("[data-copy]")) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Tersalin"; } catch (err) { t.textContent = "Salin manual"; } }
-  else if (t.id === "btnPaid") { $("#payMsg").textContent = "Siap, kami cek mutasinya. Halaman ini terbuka otomatis begitu pembayaran dikonfirmasi."; $("#payMsg").style.color = "var(--ok)"; startPoll(); }
+  else if (t.id === "btnPaid") { const f = $("#trfFile")?.files[0], m = $("#trfMsg");
+    if (f) { // upload bukti transfer: dibaca otomatis, lalu admin cek mutasi
+      if (f.size > 4 * 1024 * 1024) { m.textContent = "Ukuran gambar maksimal 4 MB."; m.style.color = ""; return; }
+      t.disabled = true; t.textContent = "Mengirim bukti…"; m.textContent = ""; 
+      try { const r = SNAP ? { ok: true, status: "cocok", alasan: [] } : await gas("bukti", {}, { order_id: S.order.order_id, bukti: await fileB64(f), mime: f.type || "image/jpeg" });
+        if (r.status === "paid") { startPoll(); }
+        else if (r.status === "cocok") { m.innerHTML = "✓ Bukti diterima: nominal dan rekening tujuan cocok. Premium aktif otomatis begitu admin mengonfirmasi uang masuk."; m.style.color = "var(--ok)"; }
+        else { m.innerHTML = "Bukti sudah terkirim, tapi ada yang perlu dicek:<ul class='list'>" + (r.alasan || []).map((a) => `<li>${esc(a)}</li>`).join("") + "</ul>Kalau nominalnya beda, transfer kekurangannya atau hubungi admin via WhatsApp."; m.style.color = "var(--warn)"; }
+      } catch (x) { m.textContent = x.message; m.style.color = ""; }
+      t.disabled = false; t.textContent = "Kirim bukti / Saya sudah transfer";
+    }
+    $("#payMsg").textContent = "Siap, kami cek mutasinya. Halaman ini terbuka otomatis begitu pembayaran dikonfirmasi."; $("#payMsg").style.color = "var(--ok)"; startPoll(); }
   else if (t.id === "btnSim") activate("demo-premium");
   else if (t.id === "btnCancel") { S.order = null; store.set("order", null); payView(); }
 });
-document.addEventListener("change", (e) => { if (e.target.id === "sFile") { const f = e.target.files[0], l = $("#dropLbl"); if (f) { l.classList.add("has"); l.firstChild.textContent = "Terpilih: " + f.name + " "; } } });
+document.addEventListener("change", (e) => { if (e.target.id === "trfFile") { const f = e.target.files[0], l = $("#trfLbl"); if (f) { l.classList.add("has"); l.firstChild.textContent = "Terpilih: " + f.name + " "; } }
+  if (e.target.id === "sFile") { const f = e.target.files[0], l = $("#dropLbl"); if (f) { l.classList.add("has"); l.firstChild.textContent = "Terpilih: " + f.name + " "; } } });
 document.addEventListener("submit", async (e) => {
   e.preventDefault(); const id = e.target.id;
   if (id === "searchForm") { const q = $("#q").value.trim(); clearTimeout(sTimer);
