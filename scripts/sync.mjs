@@ -47,7 +47,7 @@ for (const [k, f] of Object.entries(cols)) [d[k], I[k]] = dict(F.map(f));
 
 const rows = F.map((x, n) => [String(x.id), I.ev[n], I.jp[n], I.ins[n], x.jabatan_kode, I.jab[n], I.jf[n], Number(x.jumlah) || 0, x.lokasi_formasi, I.pend[n], I.gp[n],
   x.penghasilan_min ?? null, x.penghasilan_max ?? null, x.usia_min ?? null, x.usia_max ?? null, String(x.is_butuh_str) === '1' ? 1 : 0, String(x.is_disabilitas) === '1' ? 1 : 0, I.jd[n], Ireq[n],
-  x.jumlah_pelamar ?? x.jumlah_daftar ?? null, x.jumlah_ms ?? null]); // pelamar/ms: belum ada di SSCASN 2026, otomatis terisi kalau BKN menambahkannya
+  x.jumlah_pelamar ?? x.jumlah_daftar ?? x.jumlah_pendaftar ?? x.total_pelamar ?? null, x.jumlah_ms ?? x.jumlah_memenuhi_syarat ?? null]); // pelamar/ms: belum ada di SSCASN 2026, otomatis terisi kalau BKN menambahkannya
 
 const tahapan = tah.data.filter((e) => String(e.event_nama).trim() === EVENT).map((e) => ({ ev: String(e.event_nama).trim(), ins: e.rekrutmen_instansi_nama, jp: e.jenis_pengadaan_nama,
   tahap: (e.rekrutmen_tahapan || []).map((t) => ({ u: t.urutan, n: t.nama, a: t.tanggal_mulai, b: t.tanggal_akhir, l: normUrl(t.link) })) }));
@@ -60,7 +60,14 @@ try { lama = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
 const sekarang = new Date().toISOString();
 // sscasn.json hanya ditulis ulang kalau isi SSCASN berubah; status.json (kecil) selalu diperbarui
 if (lama?.hash !== hash) fs.writeFileSync(OUT, JSON.stringify({ snapshot: sekarang, hash, ...isi }));
-const status = { dicek: sekarang, berubah: lama?.hash === hash ? lama.snapshot : sekarang, hash, formasi: rows.length };
+// Pantau kolom baru di SSCASN (misalnya jumlah pelamar). Kalau ada, workflow membuat GitHub Issue supaya pemilik dapat email.
+let stLama = null; try { stLama = JSON.parse(fs.readFileSync(process.env.STATUS_OUT || 'status.json', 'utf8')); } catch {}
+const kolom = { spf: [...new Set(F.flatMap((x) => Object.keys(x)))].sort(), tahapan: [...new Set(tah.data.flatMap((x) => Object.keys(x)))].sort() };
+const kolomBaru = stLama?.kolom ? [...kolom.spf.filter((k) => !stLama.kolom.spf.includes(k)).map((k) => 'formasi.' + k), ...kolom.tahapan.filter((k) => !stLama.kolom.tahapan.includes(k)).map((k) => 'jadwal.' + k)] : [];
+const adaPelamar = rows.filter((r) => r[19] != null || r[20] != null).length;
+const status = { dicek: sekarang, berubah: lama?.hash === hash ? lama.snapshot : sekarang, hash, formasi: rows.length, kolom, formasi_dengan_pelamar: adaPelamar,
+  pemberitahuan: [...(kolomBaru.length ? [`SSCASN menambah kolom baru: ${kolomBaru.join(', ')}`] : []), ...(adaPelamar && !stLama?.formasi_dengan_pelamar ? [`Jumlah pelamar mulai muncul di ${adaPelamar} formasi`] : [])] };
 fs.writeFileSync(process.env.STATUS_OUT || 'status.json', JSON.stringify(status));
 const kuota = rows.reduce((a, r) => a + r[7], 0);
-console.log(`${rows.length} formasi, kebutuhan ${kuota}, ${new Set(rows.map((r) => r[3])).size} instansi, ${tahapan.length} jadwal. ${lama?.hash === hash ? 'Tidak ada perubahan isi.' : 'ISI BERUBAH.'}`);
+if (status.pemberitahuan.length) console.log('PEMBERITAHUAN: ' + status.pemberitahuan.join(' | '));
+console.log(`${rows.length} formasi, kebutuhan ${kuota}, ${new Set(rows.map((r) => r[3])).size} instansi, ${tahapan.length} jadwal. ${lama?.hash === hash ? 'Tidak ada perubahan isi.' : 'ISI BERUBAH.'}`)
