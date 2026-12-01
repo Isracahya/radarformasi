@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write              # untuk memberi tahu lewat GitHub Issue kalau SSCASN menambah data baru (misalnya jumlah pelamar)
 
 concurrency:
   group: sinkron-sscasn
@@ -31,3 +32,12 @@ jobs:
           if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 0; fi
           git commit -m "Sinkron SSCASN $(date -u +'%Y-%m-%d %H:%M') UTC"
           git push
+      - name: Kabari kalau SSCASN menambah data baru
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PESAN=$(node -e "const s=require('./status.json');process.stdout.write((s.pemberitahuan||[]).join('\n'))")
+          if [ -z "$PESAN" ]; then exit 0; fi
+          gh issue create --title "SSCASN: ada data baru ($(date -u +'%d %b %H:%M') UTC)" --body "$PESAN
+
+          Cek file status.json dan sscasn.json. Kalau ini jumlah pelamar, website otomatis memakainya untuk menghitung peluang."
