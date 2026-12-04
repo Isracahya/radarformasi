@@ -31,8 +31,21 @@ const normUrl = (u) => { u = String(u || '').trim(); if (!u) return ''; return /
 
 function dict(vals) { const idx = new Map(), arr = [], out = []; for (const v of vals) { if (!idx.has(v)) { idx.set(v, arr.length); arr.push(v); } out.push(idx.get(v)); } return [arr, out]; }
 
-const [spf, tah] = await Promise.all([ambil('spf', 'SSCASN_MOCK_SPF'), ambil('tahapan', 'SSCASN_MOCK_TAHAPAN')]);
-const F = spf.data.filter((x) => x.nama_event === EVENT);
+// Sejak Desember 2026 SSCASN memakai dua langkah: daftar seleksi (/event), lalu formasi per seleksi (/spf/<event_id>).
+// Kalau /event tidak tersedia, kembali ke alamat lama /spf.
+async function ambilFormasi() {
+  if (process.env.SSCASN_MOCK_SPF) return ambil('spf', 'SSCASN_MOCK_SPF');
+  let ev = null;
+  try { ev = await ambil('event', 'SSCASN_MOCK_EVENT'); } catch (e) { console.error(`Daftar seleksi tidak bisa diambil (${e.message}), mencoba alamat lama.`); }
+  if (ev) {
+    const pilih = ev.data.find((x) => String(x.nama_event).trim() === EVENT);
+    if (!pilih) throw new Error(`Seleksi "${EVENT}" tidak ada di daftar seleksi SSCASN. File lama tidak ditimpa.`);
+    return ambil(`spf/${pilih.event_id}`, 'SSCASN_MOCK_SPF_EVENT');
+  }
+  return ambil('spf', 'SSCASN_MOCK_SPF');
+}
+const [spf, tah] = await Promise.all([ambilFormasi(), ambil('tahapan', 'SSCASN_MOCK_TAHAPAN')]);
+const F = spf.data.filter((x) => String(x.nama_event).trim() === EVENT);
 if (!F.length) throw new Error(`Tidak ada formasi untuk "${EVENT}". Struktur SSCASN mungkin berubah, file lama tidak ditimpa.`);
 
 // persyaratan administrasi: kamus unik + set per formasi
@@ -70,4 +83,4 @@ const status = { dicek: sekarang, berubah: lama?.hash === hash ? lama.snapshot :
 fs.writeFileSync(process.env.STATUS_OUT || 'status.json', JSON.stringify(status));
 const kuota = rows.reduce((a, r) => a + r[7], 0);
 if (status.pemberitahuan.length) console.log('PEMBERITAHUAN: ' + status.pemberitahuan.join(' | '));
-console.log(`${rows.length} formasi, kebutuhan ${kuota}, ${new Set(rows.map((r) => r[3])).size} instansi, ${tahapan.length} jadwal. ${lama?.hash === hash ? 'Tidak ada perubahan isi.' : 'ISI BERUBAH.'}`)
+console.log(`${rows.length} formasi, kebutuhan ${kuota}, ${new Set(rows.map((r) => r[3])).size} instansi, ${tahapan.length} jadwal. ${lama?.hash === hash ? 'Tidak ada perubahan isi.' : 'ISI BERUBAH.'}`);
