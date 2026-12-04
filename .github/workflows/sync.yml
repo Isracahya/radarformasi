@@ -31,6 +31,7 @@ jobs:
           git add sscasn.json status.json
           if git diff --cached --quiet; then echo "Tidak ada perubahan"; exit 0; fi
           git commit -m "Sinkron SSCASN $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase origin main
           git push
       - name: Kabari kalau SSCASN menambah data baru
         env:
